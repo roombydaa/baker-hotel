@@ -1,0 +1,5607 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#102f28" />
+<title>완벽한 휴가를 위하여 — BAKER HOTEL</title>
+<style>
+:root{
+  --green-950:#102f28;
+  --green-900:#173f34;
+  --green-800:#225247;
+  --green-700:#2c6457;
+  --cream:#f4eedf;
+  --cream-2:#e9dfca;
+  --paper:#f8f1df;
+  --ink:#2f261e;
+  --brown:#5c4433;
+  --gold:#aa8a4e;
+  --gold-light:#ccb57c;
+  --shadow:rgba(27,22,16,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--green-950);color:var(--ink)}
+body{
+  font-family:Georgia,'Times New Roman','Noto Serif KR',serif;
+  min-height:100svh;overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.screen{display:none;min-height:100svh}
+.screen.active{display:block}
+
+/* ---------- TITLE ---------- */
+#titleScreen{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(227,203,150,.12), transparent 27%),
+    linear-gradient(180deg,#173f34 0%,#102f28 70%,#0a241f 100%);
+  color:var(--cream);
+}
+.title-hotel-bg{
+  position:absolute;inset:0;opacity:.56;
+  background:
+    radial-gradient(ellipse at 50% 70%, rgba(216,193,143,.14), transparent 31%),
+    linear-gradient(90deg, transparent 0 9%, rgba(91,61,40,.24) 9% 12%, transparent 12% 88%, rgba(91,61,40,.24) 88% 91%, transparent 91%),
+    linear-gradient(180deg, transparent 0 58%, rgba(55,39,29,.45) 58% 61%, rgba(45,32,25,.7) 61% 100%);
+}
+.title-inner{
+  position:relative;z-index:1;
+  min-height:100svh;
+  width:min(100%,720px);
+  margin:0 auto;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:54px 24px calc(42px + env(safe-area-inset-bottom));
+  text-align:center;
+}
+.hotel-mark{
+  width:74px;height:74px;border:1px solid var(--gold);
+  border-radius:50%;display:grid;place-items:center;
+  color:var(--gold-light);font-size:36px;line-height:1;
+  margin-bottom:18px;
+  box-shadow:inset 0 0 0 5px rgba(170,138,78,.07);
+}
+.title-hotel{
+  font-size:clamp(17px,5vw,25px);
+  letter-spacing:.24em;
+  color:var(--gold-light);
+  margin-bottom:34px;
+}
+.game-title{
+  margin:0;
+  color:#fff5dc;
+  font-size:clamp(42px,13vw,74px);
+  line-height:1.22;
+  font-weight:500;
+  letter-spacing:-.045em;
+  text-shadow:0 3px 18px rgba(0,0,0,.25);
+}
+.title-rule{
+  width:min(330px,72vw);height:1px;background:rgba(204,181,124,.55);
+  margin:30px 0 34px;position:relative;
+}
+.title-rule::after{
+  content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);
+  background:var(--green-900);padding:0 12px;color:var(--gold);font-size:9px;
+}
+.title-actions{width:min(100%,420px);display:grid;gap:13px}
+.title-btn{
+  min-height:58px;border:1px solid var(--gold);
+  letter-spacing:.16em;font-weight:700;
+  transition:transform .15s ease,background .15s ease;
+}
+.title-btn:active{transform:translateY(1px)}
+.title-btn.primary{
+  background:#173f34;color:#f7ecd4;
+  box-shadow:inset 0 0 0 2px rgba(204,181,124,.14);
+}
+.title-btn.secondary{
+  background:rgba(248,241,223,.95);color:#3b3025;border-color:#b59b66;
+}
+.title-btn:disabled{opacity:.38;cursor:default}
+.title-note{
+  margin-top:24px;color:#cdbd9c;font-size:11px;letter-spacing:.10em;
+}
+
+/* ---------- PROLOGUE ---------- */
+#prologueScreen{
+  background:#101f1a;
+  color:#2c241d;
+}
+.prologue-shell{
+  min-height:100svh;
+  width:min(100%,760px);margin:0 auto;
+  position:relative;overflow:hidden;background:#dfd5bd;
+}
+.prologue-top{
+  position:absolute;left:0;right:0;top:0;z-index:3;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:calc(18px + env(safe-area-inset-top)) 20px 10px;
+  color:#f5ead4;text-shadow:0 1px 8px rgba(0,0,0,.45);
+}
+.prologue-label{font-size:13px;letter-spacing:.18em}
+.skip-btn{
+  color:#f5ead4;background:rgba(17,35,29,.24);
+  border:1px solid rgba(245,234,212,.72);
+  border-radius:18px;padding:7px 12px;font-size:11px;letter-spacing:.08em;
+}
+.prologue-slide{
+  display:none;min-height:100svh;position:relative;
+  padding:96px 28px 84px;
+  align-items:center;justify-content:center;text-align:center;
+}
+.prologue-slide.active{display:flex}
+.prologue-slide::before{
+  content:"";position:absolute;inset:0;
+}
+.prologue-slide.one::before{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.10),rgba(28,35,28,.12)),
+    radial-gradient(circle at 70% 28%, rgba(255,255,255,.9) 0 3%, transparent 23%),
+    linear-gradient(160deg,#dce8e8 0 28%,#86a5a8 28% 43%,#4c6d6c 43% 57%,#88745d 57% 69%,#2f302a 69%);
+}
+.prologue-slide.two::before{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(14,38,32,.13)),
+    radial-gradient(ellipse at 50% 79%,#667753 0 7%,transparent 7.4%),
+    linear-gradient(165deg,#96bddd 0 43%,#c9d4c9 43% 48%,#c8b990 48% 52%,#8d765b 52% 77%,#5b4a36 77%);
+}
+.prologue-slide.three::before{
+  background:
+    linear-gradient(180deg,rgba(48,31,20,.12),rgba(48,31,20,.06)),
+    radial-gradient(circle at 20% 18%,rgba(255,238,198,.35),transparent 23%),
+    repeating-linear-gradient(0deg,rgba(98,76,49,.035) 0 1px,transparent 1px 5px),
+    #d8c8a8;
+}
+.prologue-copy{
+  position:relative;z-index:2;
+  width:min(100%,500px);
+  padding:24px 20px;
+  background:rgba(247,239,218,.72);
+  border-top:1px solid rgba(126,104,68,.40);
+  border-bottom:1px solid rgba(126,104,68,.40);
+  backdrop-filter:blur(2px);
+}
+.prologue-slide.three .prologue-copy{
+  background:rgba(249,241,222,.94);
+  border:1px solid #bca87c;
+  box-shadow:0 14px 35px rgba(47,35,24,.15);
+}
+.prologue-num{
+  color:var(--green-900);font-size:13px;letter-spacing:.14em;margin-bottom:13px;
+}
+.prologue-copy h2{
+  margin:0 0 22px;color:#183a31;font-size:clamp(25px,8vw,36px);font-weight:500;
+}
+.prologue-copy p{
+  margin:0;font-size:clamp(18px,5vw,24px);line-height:1.9;color:#2e2a23;
+}
+.hand-note{
+  display:block;margin-top:26px;
+  font-family:'Segoe Print','Nanum Pen Script',cursive;
+  font-size:clamp(28px,9vw,46px);line-height:1.35;color:#18382f;
+  transform:rotate(-3deg);
+}
+.prologue-dots{
+  position:absolute;z-index:3;bottom:calc(26px + env(safe-area-inset-bottom));
+  left:50%;transform:translateX(-50%);display:flex;gap:10px;
+}
+.dot{width:10px;height:10px;border-radius:50%;border:1px solid #f7ecd7;background:transparent;padding:0}
+.dot.active{background:#f7ecd7}
+.prologue-next-zone{
+  position:absolute;z-index:2;inset:70px 0 55px;
+}
+
+/* ---------- CHECK-IN ---------- */
+#checkinScreen{
+  background:
+    radial-gradient(circle at 18% 10%,rgba(255,255,255,.05),transparent 26%),
+    linear-gradient(180deg,#1b483d 0%,#12382f 100%);
+}
+.masthead{
+  padding:18px 22px 14px;color:var(--cream);text-align:center;
+  border-bottom:1px solid rgba(204,181,124,.35);letter-spacing:.12em;
+  background:rgba(10,38,31,.34);
+}
+.masthead .hotel{font-size:clamp(15px,4.4vw,20px);font-weight:700;letter-spacing:.22em}
+.masthead .place{margin-top:5px;font-size:10px;letter-spacing:.30em;color:var(--gold-light)}
+.frame{
+  width:min(100%,1180px);margin:0 auto;min-height:calc(100svh - 66px);
+  display:grid;grid-template-columns:1fr;
+}
+.lobby{
+  min-height:34svh;position:relative;overflow:hidden;
+  border-bottom:1px solid rgba(204,181,124,.35);
+  background:
+    linear-gradient(180deg,rgba(12,31,26,.03) 0%,rgba(12,31,26,.22) 65%,rgba(12,31,26,.50) 100%),
+    radial-gradient(ellipse at 50% 20%,rgba(255,241,202,.33) 0 10%,transparent 35%),
+    linear-gradient(90deg,transparent 0 12%,rgba(97,57,29,.38) 12% 15%,transparent 15% 85%,rgba(97,57,29,.38) 85% 88%,transparent 88%),
+    linear-gradient(180deg,#cfc3a2 0 10%,#a2916f 10% 23%,#745e45 23% 26%,#9b8a68 26% 60%,#5b4937 60% 64%,#3e352d 64% 100%);
+}
+.lobby::before{
+  content:"";position:absolute;inset:14% 9% 10%;
+  background:
+    radial-gradient(ellipse at 15% 65%,#49563b 0 5%,transparent 5.6%),
+    radial-gradient(ellipse at 85% 62%,#46563a 0 6%,transparent 6.6%),
+    linear-gradient(90deg,transparent 0 20%,rgba(255,248,218,.22) 20% 22%,transparent 22% 78%,rgba(255,248,218,.22) 78% 80%,transparent 80%),
+    linear-gradient(180deg,transparent 0 55%,rgba(74,50,32,.75) 55% 58%,rgba(91,62,38,.88) 58% 69%,transparent 69%);
+}
+.lobby::after{
+  content:"BAKER HOTEL";position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
+  color:rgba(249,236,198,.84);font-size:clamp(16px,5vw,30px);letter-spacing:.20em;
+  text-shadow:0 2px 12px rgba(0,0,0,.45);white-space:nowrap;
+}
+.lobby-caption{
+  position:absolute;left:18px;right:18px;bottom:16px;color:#f4ead5;font-size:12px;
+  letter-spacing:.08em;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.55);
+}
+.desk{
+  position:relative;
+  background:
+    linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.02)),
+    repeating-linear-gradient(0deg,rgba(74,56,39,.035) 0 1px,transparent 1px 5px),
+    var(--cream);
+  padding:24px 18px calc(30px + env(safe-area-inset-bottom));
+}
+.checkin-wrap{max-width:590px;margin:0 auto}
+.eyebrow{color:var(--green-800);font-size:11px;letter-spacing:.24em;font-weight:700;margin-bottom:7px}
+h1.checkin-title{
+  margin:0;font-size:clamp(34px,11vw,58px);line-height:.95;letter-spacing:-.035em;
+  color:var(--green-950);font-weight:600;
+}
+.intro{margin:13px 0 20px;line-height:1.75;font-size:13px;color:#5d5041;max-width:44em}
+.registration{
+  position:relative;
+  background:
+    linear-gradient(110deg,rgba(124,94,55,.04),transparent 28%),
+    repeating-linear-gradient(0deg,rgba(97,74,49,.025) 0 1px,transparent 1px 4px),
+    var(--paper);
+  border:1px solid #c9b990;box-shadow:0 15px 35px var(--shadow);padding:22px 18px 18px;
+}
+.registration::before{content:"";position:absolute;inset:7px;border:1px solid rgba(170,138,78,.44);pointer-events:none}
+.card-head{text-align:center;padding-bottom:13px;border-bottom:1px solid #b7a477;margin-bottom:17px}
+.card-head .small{font-size:9px;letter-spacing:.28em;color:#816d4e}
+.card-head .title{margin-top:5px;font-size:20px;letter-spacing:.16em;color:#3d3227}
+.field-label{display:block;margin-bottom:7px;font-size:10px;letter-spacing:.16em;color:#6a5a42;font-weight:700}
+.name-input{
+  width:100%;appearance:none;border:0;border-bottom:1px solid #746348;background:transparent;
+  color:#2c241c;padding:7px 2px 8px;font-size:19px;border-radius:0;outline:none;
+}
+.name-input::placeholder{color:#a79a82;font-style:italic}
+.name-input:focus{border-bottom-color:var(--green-800);box-shadow:0 1px 0 var(--green-800)}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.detail{border-top:1px solid #d2c5a5;padding-top:9px}
+.detail span{display:block;color:#887552;font-size:9px;letter-spacing:.14em;margin-bottom:5px}
+.detail strong{font-size:14px;font-weight:600;color:#3c3127}
+.room-stamp{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 10px 7px;
+  border:1px solid rgba(52,86,72,.75);color:#295348;transform:rotate(-1.3deg);
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+}
+.room-stamp b{font-size:15px;letter-spacing:.08em}
+.checkin-btn{
+  width:100%;margin-top:22px;border:1px solid #8d713b;background:var(--green-900);
+  color:#f5ecd7;padding:14px 18px 13px;min-height:50px;letter-spacing:.18em;font-weight:700;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 8px 20px rgba(29,53,45,.16);
+}
+.checkin-btn:active{transform:translateY(1px)}
+.checkin-btn:hover{background:#1d4b40}
+.checkin-btn:focus-visible,.title-btn:focus-visible,.skip-btn:focus-visible,.dot:focus-visible{
+  outline:2px solid var(--gold);outline-offset:3px;
+}
+.message{margin-top:13px;min-height:21px;text-align:center;font-size:12px;color:var(--green-800);font-weight:700;letter-spacing:.04em}
+.note{margin:14px auto 0;text-align:center;font-size:11px;line-height:1.65;color:#766956}
+
+
+/* ---------- STAY GUIDE ---------- */
+#stayGuideScreen{
+  background:
+    radial-gradient(circle at 30% 0%,rgba(226,209,165,.07),transparent 27%),
+    linear-gradient(180deg,#14392f 0%,#0d2c25 100%);
+  color:var(--ink);
+}
+.guide-shell{
+  width:min(100%,1040px);
+  min-height:100svh;
+  margin:0 auto;
+  padding:calc(14px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));
+}
+.guide-paper{
+  min-height:calc(100svh - 32px);
+  position:relative;
+  overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg,rgba(104,84,58,.025) 0 1px,transparent 1px 5px),
+    linear-gradient(100deg,rgba(180,153,106,.05),transparent 27%),
+    #f4ecd9;
+  border:1px solid #bca77a;
+  box-shadow:0 20px 50px rgba(0,0,0,.28);
+}
+.guide-paper::before{
+  content:"";
+  position:absolute;inset:8px;
+  border:1px solid rgba(148,120,72,.33);
+  pointer-events:none;
+}
+.guide-top{
+  position:relative;z-index:1;
+  padding:22px 20px 16px;
+  border-bottom:1px solid #bda978;
+  text-align:center;
+}
+.guide-hotel{
+  color:var(--green-900);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.24em;
+}
+.guide-title{
+  margin:5px 0 0;
+  color:#2d3d33;
+  font-size:clamp(30px,9vw,48px);
+  font-weight:500;
+  letter-spacing:.02em;
+}
+.guide-subtitle{
+  margin-top:6px;
+  color:#897654;
+  font-size:10px;
+  letter-spacing:.22em;
+}
+.guide-goal{
+  position:relative;z-index:1;
+  margin:18px 16px 6px;
+  padding:14px 15px 12px;
+  border-top:1px solid rgba(140,113,68,.45);
+  border-bottom:1px solid rgba(140,113,68,.45);
+  color:#38463b;
+  text-align:center;
+}
+.guide-goal .small{
+  display:block;
+  margin-bottom:7px;
+  color:#8b7651;
+  font-size:9px;
+  letter-spacing:.2em;
+}
+.guide-goal strong{
+  font-family:'Segoe Print','Nanum Pen Script',cursive;
+  font-size:clamp(20px,6vw,28px);
+  font-weight:500;
+}
+.guide-grid{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0;
+  padding:8px 16px 16px;
+}
+.guide-place{
+  position:relative;
+  display:grid;
+  grid-template-columns:112px 1fr 22px;
+  align-items:center;
+  gap:13px;
+  min-height:116px;
+  padding:14px 4px;
+  border:0;
+  border-bottom:1px solid rgba(139,116,76,.42);
+  background:transparent;
+  color:inherit;
+  text-align:left;
+}
+.guide-place:last-child{border-bottom:0}
+.guide-place:active{background:rgba(64,89,75,.045)}
+.guide-place:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.guide-photo{
+  position:relative;
+  height:84px;
+  overflow:hidden;
+  border:1px solid #aa956d;
+  box-shadow:0 5px 12px rgba(78,61,41,.12);
+  background:#b4aa92;
+}
+.guide-photo::after{
+  content:"";
+  position:absolute;inset:5px;
+  border:1px solid rgba(247,239,221,.5);
+}
+.guide-photo.cafe{
+  background-image:
+    linear-gradient(rgba(20,45,37,.08),rgba(20,45,37,.08)),
+    url("images/image_85b652ce4b6b.jpg");
+  background-size:cover;
+  background-position:center;
+}
+.guide-photo.pool{
+  background-image:
+    linear-gradient(rgba(20,45,37,.08),rgba(20,45,37,.08)),
+    url("images/image_7cd81adce496.jpg");
+  background-size:cover;
+  background-position:center;
+}
+.guide-photo.lounge{
+  background-image:
+    linear-gradient(rgba(20,45,37,.08),rgba(20,45,37,.08)),
+    url("images/image_973cc638bcaf.jpg");
+  background-size:cover;
+  background-position:center;
+}
+.guide-photo.garden{
+  background-image:
+    linear-gradient(rgba(20,45,37,.08),rgba(20,45,37,.08)),
+    url("images/image_f2f4e3d9cbed.jpg");
+  background-size:cover;
+  background-position:center;
+}
+.guide-photo.room{
+  background-image:
+    linear-gradient(rgba(20,45,37,.08),rgba(20,45,37,.08)),
+    url("images/image_709793b26905.webp");
+  background-size:cover;
+  background-position:center;
+}
+.guide-place-copy{min-width:0}
+.guide-place-name{
+  color:#203f35;
+  font-size:clamp(19px,6vw,26px);
+  letter-spacing:.06em;
+  font-weight:700;
+}
+.guide-place-desc{
+  display:block;
+  margin-top:4px;
+  color:#6f6048;
+  font-size:12px;
+  letter-spacing:.04em;
+}
+.guide-hand{
+  display:block;
+  margin-top:10px;
+  color:#365847;
+  font-family:'Nanum Pen Script','Nanum Brush Script','나눔손글씨 펜','나눔손글씨 붓','Segoe Print',cursive;
+  font-size:16px;
+  font-weight:400;
+  letter-spacing:-.02em;
+  transform:rotate(-1.5deg);
+}
+.guide-arrow{
+  color:#a5844d;
+  font-size:24px;
+  text-align:center;
+}
+.guide-footer{
+  position:relative;z-index:1;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  padding:13px 17px 16px;
+  border-top:1px solid #bda978;
+  color:#7b684a;
+  font-size:10px;
+  letter-spacing:.11em;
+}
+.guide-back{
+  border:0;
+  background:transparent;
+  color:#385548;
+  padding:7px 0;
+  font-size:11px;
+  letter-spacing:.12em;
+}
+.guide-toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  z-index:20;
+  transform:translate(-50%,18px);
+  opacity:0;
+  pointer-events:none;
+  width:min(calc(100% - 34px),420px);
+  padding:12px 16px;
+  background:#173f34;
+  border:1px solid #a78b54;
+  color:#f4ecd9;
+  box-shadow:0 10px 28px rgba(0,0,0,.25);
+  text-align:center;
+  font-size:12px;
+  letter-spacing:.05em;
+  transition:.18s ease;
+}
+.guide-toast.show{opacity:1;transform:translate(-50%,0)}
+
+.nb-case-card{
+  cursor:pointer;
+  transition:background .12s ease,border-color .12s ease;
+}
+.nb-case-card.active{
+  background:#d8c6a3;
+  border-color:#6f5b3e;
+  box-shadow:inset 0 0 0 1px rgba(67,52,34,.15);
+}
+.nb-case-card:focus-visible{
+  outline:2px solid #8c7042;
+  outline-offset:2px;
+}
+
+
+/* ---------- v1.5.12_pool_lounge_case4_room_order_pc_1 NOTEBOOK CASE INDEX TOP ---------- */
+.nb-case-index-top{
+  position:relative;
+  z-index:4;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:7px;
+  margin:0 0 14px;
+  padding:8px;
+  background:rgba(239,228,203,.94);
+  border:1px solid #b39b6a;
+  box-shadow:0 4px 12px rgba(0,0,0,.10);
+}
+.nb-case-index-top .nb-case-card{
+  appearance:none;
+  width:100%;
+  min-width:0;
+  border:1px solid #9f8960;
+  background:#eadfc5;
+  padding:9px 7px 8px;
+  text-align:center;
+  color:#4a3c2c;
+  cursor:pointer;
+  min-height:62px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+.nb-case-index-top .nb-case-card strong{
+  display:block;
+  color:#28463c;
+  font-size:10px;
+  line-height:1.25;
+  letter-spacing:.03em;
+  white-space:normal;
+}
+.nb-case-index-top .nb-case-card span{
+  display:block;
+  margin:0;
+  color:#7a684e;
+  font-size:8px;
+  line-height:1.2;
+}
+.nb-case-index-top .nb-case-card.active{
+  background:#264b40;
+  border-color:#264b40;
+  box-shadow:inset 0 0 0 1px rgba(230,205,150,.24);
+}
+.nb-case-index-top .nb-case-card.active strong,
+.nb-case-index-top .nb-case-card.active span{
+  color:#f4ead4;
+}
+.nb-case-index-label{
+  grid-column:1 / -1;
+  margin:-1px 0 1px;
+  color:#7a6749;
+  font-size:8px;
+  letter-spacing:.16em;
+  text-align:left;
+}
+.nb-side-index{
+  display:none !important;
+}
+@media(max-width:420px){
+  .nb-case-index-top{
+    gap:5px;
+    padding:6px;
+  }
+  .nb-case-index-top .nb-case-card{
+    min-height:58px;
+    padding:8px 4px 7px;
+  }
+  .nb-case-index-top .nb-case-card strong{
+    font-size:9px;
+  }
+  .nb-case-index-top .nb-case-card span{
+    font-size:7px;
+  }
+}
+
+@media(min-width:760px){
+  .guide-shell{padding:22px}
+  .guide-paper{min-height:calc(100svh - 44px)}
+  .guide-grid{
+    grid-template-columns:1fr 1fr;
+    column-gap:26px;
+    padding:10px 28px 24px;
+  }
+  .guide-place{
+    grid-template-columns:138px 1fr 24px;
+    min-height:140px;
+  }
+  .guide-photo{height:102px}
+  .guide-goal{margin-left:28px;margin-right:28px}
+}
+
+
+/* ---------- CAFÉ LOCATION ---------- */
+#cafeScreen{
+  min-height:100svh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  background:
+    linear-gradient(180deg,#173f34 0%,#102f28 100%);
+  color:#f5ecd8;
+}
+.cafe-location{
+  position:relative;
+  width:min(100vw,1180px);
+  aspect-ratio:9 / 16;
+  min-height:0;
+  margin:0 auto;
+  overflow:hidden;
+  background-image:url("images/image_48816274e43f.png");
+  background-size:100% 100%;
+  background-position:center;
+  background-repeat:no-repeat;
+  box-shadow:0 10px 35px rgba(0,0,0,.28);
+}
+.location-topbar,
+.location-caption,
+.cafe-hint{
+  display:none !important;
+}
+
+/* Hotspots are percentages of the actual 3:2 image, so they stay aligned. */
+.hotspot{
+  position:absolute;
+  z-index:6;
+  border:0;
+  background:transparent;
+  padding:0;
+  border-radius:10px;
+  cursor:pointer;
+}
+.hotspot:focus-visible{
+  outline:2px solid rgba(36,71,59,.9);
+  outline-offset:2px;
+}
+.hotspot.display{left:7%;top:47%;width:20%;height:18%;}
+.hotspot.order{left:39%;top:39%;width:13%;height:12%;}
+.hotspot.counter{left:56%;top:39%;width:14%;height:12%;}
+.hotspot.service{left:78%;top:31%;width:14%;height:15%;}
+
+.cafe-ui-hit{
+  position:absolute;
+  z-index:8;
+  border:0;
+  background:transparent;
+  padding:0;
+  cursor:pointer;
+}
+.cafe-ui-hit.guide{left:0.8%;top:1.4%;width:13.2%;height:8.0%;}
+.cafe-ui-hit.notebook{right:0.8%;top:1.4%;width:13.5%;height:8.0%;}
+.cafe-ui-hit:focus-visible{
+  outline:2px solid rgba(30,65,54,.9);
+  outline-offset:2px;
+}
+
+/* Investigation controls sit below the image on narrow screens instead of covering it. */
+.clue-strip{
+  position:sticky !important;
+  left:auto !important;
+  right:auto !important;
+  bottom:0 !important;
+  z-index:15 !important;
+  width:min(100%,1180px);
+  margin:0 auto;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:#102f28;
+  border-top:1px solid rgba(204,181,124,.42);
+}
+.case-badge{
+  top:auto !important;
+  left:14px !important;
+  bottom:14px !important;
+}
+.paper-popup{
+  position:fixed !important;
+  left:50% !important;
+  bottom:calc(18px + env(safe-area-inset-bottom)) !important;
+  z-index:30 !important;
+}
+.case-start,
+.deduction-panel,
+.case-closed{
+  position:fixed !important;
+}
+
+@media(max-width:700px){
+  #cafeScreen{min-height:100svh;}
+  .cafe-location{
+    width:100vw;
+    aspect-ratio:9 / 16;
+  }
+  .case-badge{
+    position:absolute !important;
+    left:3.8% !important;
+    top:11.8% !important;
+    bottom:auto !important;
+    font-size:9px;
+    padding:6px 8px;
+  }
+}
+
+
+@media(min-width:701px){
+  #cafeScreen.active{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:20px 0 0;
+  }
+  .cafe-location{
+    width:min(52vw,650px);
+    aspect-ratio:9 / 16;
+  }
+  .clue-strip{
+    width:min(52vw,650px);
+  }
+}
+
+
+/* ---------- v0.5.1 HOTSPOT LABELS ---------- */
+.hotspot{overflow:visible;}
+.hotspot::before{
+  content:"⌕";
+  position:absolute;
+  left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  width:34px; height:34px;
+  display:grid; place-items:center;
+  border-radius:50%;
+  background:rgba(19,58,48,.84);
+  border:1px solid rgba(230,207,154,.95);
+  color:#fff4d9;
+  font-size:22px;
+  line-height:1;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+}
+.hotspot::after{
+  position:absolute;
+  left:50%;
+  top:calc(50% + 26px);
+  transform:translateX(-50%);
+  min-width:88px;
+  max-width:132px;
+  padding:7px 9px 6px;
+  background:rgba(20,55,46,.90);
+  border:1px solid rgba(211,185,125,.88);
+  color:#f7eed9;
+  text-align:center;
+  font-size:10px;
+  line-height:1.35;
+  letter-spacing:.03em;
+  white-space:nowrap;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+.hotspot.display::after{content:"진열대";}
+.hotspot.order::after{content:"주문표";}
+.hotspot.counter::after{content:"카운터";}
+.hotspot.service::after{content:"룸서비스 준비 공간";}
+.hotspot.examined::before{background:rgba(120,98,56,.88);}
+.hotspot.examined::after{opacity:.75;}
+@media(max-width:700px){
+  .hotspot::before{width:30px;height:30px;font-size:20px;}
+  .hotspot::after{
+    top:calc(50% + 23px);
+    min-width:76px;
+    max-width:118px;
+    font-size:9px;
+    padding:6px 7px 5px;
+  }
+}
+
+/* ---------- CAFÉ CASE SYSTEM ---------- */
+.case-badge{
+  position:absolute;z-index:6;
+  left:16px;top:calc(64px + env(safe-area-inset-top));
+  display:none;
+  padding:7px 10px;
+  background:rgba(245,236,216,.92);
+  border:1px solid #a98b54;
+  color:#27493f;
+  font-size:10px;
+  letter-spacing:.12em;
+  box-shadow:0 4px 15px rgba(0,0,0,.17);
+}
+.case-badge.show{display:block;pointer-events:none}
+.case-start{
+  position:absolute;z-index:7;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:min(calc(100% - 34px),430px);
+  background:#f5eddc;
+  border:1px solid #aa8a4e;
+  box-shadow:0 18px 45px rgba(0,0,0,.32);
+  padding:24px 20px 20px;
+  text-align:center;
+  color:#362c22;
+}
+.case-start.hidden{display:none}
+.case-start .mini{
+  color:#8a744e;
+  font-size:9px;
+  letter-spacing:.18em;
+  margin-bottom:8px;
+}
+.case-start h2{
+  margin:0 0 12px;
+  color:#1d4339;
+  font-size:26px;
+  font-weight:500;
+}
+.case-start p{
+  margin:0;
+  font-size:13px;
+  line-height:1.7;
+  color:#5e5140;
+}
+.case-start button{
+  width:100%;
+  margin-top:17px;
+  padding:12px 14px;
+  border:1px solid #8e7341;
+  background:#173f34;
+  color:#f5ecd8;
+  letter-spacing:.12em;
+}
+.paper-popup{
+  position:absolute;z-index:8;
+  left:50%;bottom:calc(74px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  width:min(calc(100% - 30px),470px);
+  background:#f8f0df;
+  border:1px solid #ad9461;
+  box-shadow:0 14px 36px rgba(0,0,0,.28);
+  padding:19px 17px 16px;
+  color:#3b3127;
+  display:none;
+}
+.paper-popup.show{display:block}
+.paper-popup .popup-kicker{
+  color:#7b6848;
+  font-size:9px;
+  letter-spacing:.16em;
+  margin-bottom:6px;
+}
+.paper-popup h3{
+  margin:0 0 9px;
+  color:#1f473c;
+  font-size:20px;
+  font-weight:500;
+}
+.paper-popup p{
+  margin:0;
+  font-size:13px;
+  line-height:1.7;
+}
+.paper-popup .popup-close{
+  margin-top:14px;
+  width:100%;
+  border:1px solid #a58d5e;
+  background:transparent;
+  color:#315046;
+  padding:9px 10px;
+  font-size:11px;
+  letter-spacing:.1em;
+}
+.clue-strip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.clue-count{
+  background:rgba(18,53,44,.78);
+  border:1px solid rgba(216,193,140,.5);
+  color:#f3ead7;
+  padding:8px 10px;
+  font-size:10px;
+  letter-spacing:.08em;
+}
+.deduce-btn{
+  pointer-events:auto;
+  border:1px solid #a98b54;
+  background:#f5eddc;
+  color:#23483d;
+  padding:9px 12px;
+  font-size:10px;
+  letter-spacing:.1em;
+  opacity:.42;
+}
+.deduce-btn.ready{opacity:1}
+.deduction-panel{
+  position:absolute;z-index:10;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(7,26,21,.72);
+}
+.deduction-panel.show{display:flex}
+.deduction-card{
+  width:min(100%,480px);
+  background:#f7efde;
+  border:1px solid #a98b54;
+  box-shadow:0 18px 46px rgba(0,0,0,.35);
+  color:#342b22;
+  padding:22px 18px 18px;
+}
+.deduction-card .mini{
+  color:#856f4c;
+  font-size:9px;
+  letter-spacing:.17em;
+}
+.deduction-card h2{
+  margin:6px 0 13px;
+  color:#1d4339;
+  font-size:24px;
+  font-weight:500;
+}
+.deduction-card p{
+  margin:0 0 14px;
+  font-size:13px;
+  line-height:1.65;
+  color:#5d5142;
+}
+.deduction-options{
+  display:grid;
+  gap:9px;
+}
+.deduction-options button{
+  border:1px solid #b39a68;
+  background:#fffaf0;
+  color:#3d3228;
+  padding:11px 12px;
+  text-align:left;
+  line-height:1.45;
+}
+.deduction-options button:active{background:#eee4d0}
+.wrong-note{
+  margin-top:14px;
+  padding-top:13px;
+  border-top:1px solid #c7b78f;
+  text-align:center;
+  color:#4a4035;
+  line-height:1.8;
+  display:none;
+}
+.wrong-note.show{display:block}
+.case-closed{
+  position:absolute;z-index:12;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(12,40,33,.86);
+}
+.case-closed.show{display:flex}
+.closed-card{
+  width:min(100%,460px);
+  text-align:center;
+  background:#f5eddc;
+  border:1px solid #a98b54;
+  box-shadow:0 18px 50px rgba(0,0,0,.38);
+  padding:28px 20px 22px;
+  color:#352c23;
+}
+.closed-card .stamp{
+  display:inline-block;
+  padding:7px 13px;
+  border:2px solid #315747;
+  color:#315747;
+  transform:rotate(-3deg);
+  font-weight:700;
+  letter-spacing:.16em;
+  margin-bottom:15px;
+}
+.closed-card h2{
+  margin:0 0 10px;
+  color:#1d4339;
+  font-size:25px;
+  font-weight:500;
+}
+.closed-card p{
+  margin:0;
+  font-size:13px;
+  line-height:1.7;
+}
+.closed-card button{
+  width:100%;
+  margin-top:17px;
+  padding:11px 12px;
+  border:1px solid #8d7344;
+  background:#173f34;
+  color:#f5ecd8;
+  letter-spacing:.1em;
+}
+.hotspot.examined{
+  outline:1px solid rgba(238,216,161,.45);
+  outline-offset:-1px;
+}
+
+
+
+/* ---------- v0.6.1 CAFÉ NAV FIX ---------- */
+.cafe-nav-visible{
+  position:absolute;
+  z-index:25;
+  top:calc(12px + env(safe-area-inset-top));
+  left:12px;
+  right:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  pointer-events:none;
+}
+.cafe-nav-visible button{
+  pointer-events:auto;
+  border:1px solid #a98b54;
+  background:rgba(17,56,46,.92);
+  color:#f5ecd8;
+  min-height:40px;
+  padding:9px 12px;
+  box-shadow:0 5px 15px rgba(0,0,0,.20);
+  font-size:10px;
+  letter-spacing:.08em;
+}
+.cafe-nav-visible button:focus-visible{
+  outline:2px solid #d4bb7d;
+  outline-offset:2px;
+}
+
+/* hide obsolete invisible cafe UI hit targets */
+.cafe-ui-hit.guide,
+.cafe-ui-hit.notebook{
+  display:none !important;
+}
+
+#notebookScreen.active{
+  display:block;
+}
+.notebook-toolbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  padding-top:max(0px, env(safe-area-inset-top));
+  background:#211b15;
+}
+@media(max-width:700px){
+  .cafe-nav-visible{
+    top:calc(8px + env(safe-area-inset-top));
+    left:8px;
+    right:8px;
+  }
+  .cafe-nav-visible button{
+    min-height:38px;
+    padding:8px 10px;
+    font-size:9px;
+  }
+  .notebook-toolbar{
+    margin:-14px -10px 10px;
+    padding:calc(8px + env(safe-area-inset-top)) 10px 8px;
+  }
+}
+
+
+/* ---------- STEP 7A: POOL PRE-CASE ---------- */
+#poolScreen{min-height:100svh;background:linear-gradient(180deg,#173f34,#102f28);overflow:auto;color:#f5ecd8}
+.pool-shell{position:relative;width:min(100vw,760px);aspect-ratio:9/16;margin:0 auto;background:url("images/image_55031c138b97.png") center/100% 100% no-repeat;overflow:hidden;box-shadow:0 10px 35px rgba(0,0,0,.25)}
+.pool-nav{position:absolute;z-index:20;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
+.pool-nav button{pointer-events:auto;border:1px solid #a98b54;background:rgba(16,54,45,.92);color:#f6ecd7;padding:9px 11px;min-height:38px;font-size:9px;letter-spacing:.09em}
+.pool-title{position:absolute;z-index:15;top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:8px 13px;background:rgba(246,239,221,.92);border:1px solid #b79c68;color:#29483e;font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.pool-caption{position:absolute;z-index:14;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));padding:11px 13px;background:rgba(246,239,221,.92);border:1px solid #b79c68;color:#443829;font-size:11px;line-height:1.55;text-align:center}
+.pool-gift{position:absolute;z-index:18;left:65%;top:78%;width:17%;height:9%;border:0;background:transparent;padding:0}
+.pool-gift::before{content:"⌕";position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(23,63,52,.88);border:1px solid #ebd297;color:#fff2d4;font-size:22px}
+.pool-gift::after{content:"뭔가 떨어져있다";position:absolute;left:50%;top:calc(40% + 25px);transform:translateX(-50%);padding:6px 8px;background:rgba(18,55,46,.9);border:1px solid #d4b97b;color:#f6edd8;font-size:9px;white-space:nowrap}
+.pool-gift.hidden{display:none}
+.pool-status{position:absolute;z-index:16;left:14px;top:calc(112px + env(safe-area-inset-top));display:none;padding:8px 10px;background:rgba(245,236,216,.92);border:1px solid #b49a67;color:#3f5047;font-size:9px}
+.pool-status.show{display:block}
+.pool-paper{position:fixed;z-index:40;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 28px),430px);padding:18px 16px 15px;background:#f7efde;border:1px solid #ad9461;color:#3c3126;box-shadow:0 16px 38px rgba(0,0,0,.28);display:none}
+.pool-paper.show{display:block}
+.pool-paper .mini{color:#806b4a;font-size:9px;letter-spacing:.14em;margin-bottom:5px}
+.pool-paper h3{margin:0 0 9px;color:#21473c;font-size:20px;font-weight:500}
+.pool-paper p{margin:0;font-size:12px;line-height:1.7}
+.pool-paper-actions{display:grid;gap:8px;margin-top:14px}
+.pool-paper-actions button{border:1px solid #9f8759;background:#173f34;color:#f5ecd8;padding:10px 12px;font-size:10px}
+.pool-paper-actions button.secondary{background:transparent;color:#365247}
+@media(min-width:701px){#poolScreen.active{display:flex;flex-direction:column;align-items:center;padding:20px 0}.pool-shell{width:min(52vw,650px)}}
+
+
+/* ---------- STEP 7B: POOL CASE ---------- */
+.pool-case-start{
+  position:fixed;z-index:45;inset:0;
+  display:none;align-items:center;justify-content:center;
+  padding:22px;background:rgba(8,27,22,.72);
+}
+.pool-case-start.show{display:flex}
+.pool-case-card{
+  width:min(100%,440px);
+  background:#f6eedc;
+  border:1px solid #aa8b55;
+  box-shadow:0 18px 45px rgba(0,0,0,.32);
+  padding:22px 18px 18px;
+  color:#3c3127;text-align:center;
+}
+.pool-case-card .mini{font-size:9px;letter-spacing:.16em;color:#826e4c;margin-bottom:6px}
+.pool-case-card h2{margin:0 0 10px;color:#21473c;font-size:25px;font-weight:500}
+.pool-case-card p{margin:0;font-size:12px;line-height:1.7;color:#5a4c3c}
+.pool-case-card button{width:100%;margin-top:16px;padding:11px;border:1px solid #8d7340;background:#173f34;color:#f5ecd8;letter-spacing:.1em}
+.pool-case-badge{
+  position:absolute;z-index:19;left:14px;top:calc(112px + env(safe-area-inset-top));
+  display:none;padding:8px 10px;background:rgba(245,236,216,.92);
+  border:1px solid #b49a67;color:#345046;font-size:9px;letter-spacing:.07em
+}
+.pool-case-badge.show{display:block}
+.pool-hotspot{
+  position:absolute;z-index:18;border:0;background:transparent;padding:0;display:none
+}
+.pool-hotspot.show{display:block}
+.pool-hotspot::before{
+  content:"⌕";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(23,63,52,.88);border:1px solid #ebd297;color:#fff2d4;font-size:21px;
+  box-shadow:0 4px 12px rgba(0,0,0,.2)
+}
+.pool-hotspot::after{
+  position:absolute;left:50%;top:calc(42% + 24px);transform:translateX(-50%);
+  padding:6px 8px;background:rgba(18,55,46,.9);border:1px solid #d4b97b;
+  color:#f6edd8;font-size:9px;white-space:nowrap
+}
+.pool-hotspot.guest{left:9%;top:58%;width:19%;height:13%}
+.pool-hotspot.guest::after{content:"투숙객의 선물 특징"}
+.pool-hotspot.spot{left:42%;top:62%;width:18%;height:13%}
+.pool-hotspot.spot::after{content:"선물이 있던 위치"}
+.pool-hotspot.staffroute{left:69%;top:49%;width:19%;height:16%}
+.pool-hotspot.staffroute::after{content:"직원 이동 동선"}
+.pool-clue-strip{
+  position:sticky;bottom:0;z-index:20;width:min(100%,760px);margin:0 auto;
+  display:none;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:#102f28;border-top:1px solid rgba(204,181,124,.42)
+}
+.pool-clue-strip.show{display:flex}
+.pool-clue-strip .count{
+  padding:8px 10px;border:1px solid #a98b54;color:#f4ead5;font-size:10px;letter-spacing:.08em
+}
+.pool-clue-strip button{
+  border:1px solid #a98b54;background:#f3ebd8;color:#27483d;padding:9px 12px;font-size:10px;letter-spacing:.08em
+}
+.pool-clue-strip button:disabled{opacity:.42}
+.pool-deduction{
+  position:fixed;z-index:50;inset:0;display:none;align-items:center;justify-content:center;
+  padding:22px;background:rgba(7,26,21,.75)
+}
+.pool-deduction.show{display:flex}
+.pool-deduction-card{
+  width:min(100%,470px);background:#f7efde;border:1px solid #a98b54;
+  box-shadow:0 18px 46px rgba(0,0,0,.35);padding:22px 18px 18px;color:#342b22
+}
+.pool-deduction-card .mini{font-size:9px;letter-spacing:.16em;color:#826e4c}
+.pool-deduction-card h2{margin:6px 0 12px;color:#21473c;font-size:23px;font-weight:500}
+.pool-deduction-card p{margin:0 0 14px;font-size:12px;line-height:1.65;color:#5b4d3d}
+.pool-options{display:grid;gap:9px}
+.pool-options button{
+  border:1px solid #b39a68;background:#fffaf0;color:#3d3228;padding:11px 12px;text-align:left;line-height:1.45
+}
+.pool-wrong{display:none;margin-top:14px;padding-top:13px;border-top:1px solid #c7b78f;text-align:center;line-height:1.8}
+.pool-wrong.show{display:block}
+.pool-closed{
+  position:fixed;z-index:55;inset:0;display:none;align-items:center;justify-content:center;
+  padding:22px;background:rgba(12,40,33,.86)
+}
+.pool-closed.show{display:flex}
+.pool-closed-card{
+  width:min(100%,460px);text-align:center;background:#f5eddc;border:1px solid #a98b54;
+  box-shadow:0 18px 50px rgba(0,0,0,.38);padding:28px 20px 22px;color:#352c23
+}
+.pool-closed-card .stamp{
+  display:inline-block;padding:7px 13px;border:2px solid #315747;color:#315747;
+  transform:rotate(-3deg);font-weight:700;letter-spacing:.16em;margin-bottom:15px
+}
+.pool-closed-card h2{margin:0 0 10px;color:#1d4339;font-size:24px;font-weight:500}
+.pool-closed-card p{margin:0;font-size:12px;line-height:1.7}
+.pool-closed-card button{width:100%;margin-top:16px;padding:11px;border:1px solid #8d7344;background:#173f34;color:#f5ecd8}
+
+
+/* ---------- STEP 7C: LOUNGE PRE-CASE ---------- */
+#loungeScreen{min-height:100svh;background:#17130f;overflow:auto;color:#f5ecd8}
+.lounge-shell{position:relative;width:min(100vw,760px);aspect-ratio:9/16;margin:0 auto;background:url("images/image_3fb01ebfdd5f.png") center/100% 100% no-repeat;overflow:hidden;box-shadow:0 10px 35px rgba(0,0,0,.3)}
+.lounge-nav{position:absolute;z-index:20;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
+.lounge-nav button{pointer-events:auto;border:1px solid #a98b54;background:rgba(20,18,14,.92);color:#f6ecd7;padding:9px 11px;min-height:38px;font-size:9px;letter-spacing:.09em}
+.lounge-title{position:absolute;z-index:15;top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:8px 13px;background:rgba(246,239,221,.93);border:1px solid #b79c68;color:#31483f;font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.lounge-caption{position:absolute;z-index:14;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));padding:11px 13px;background:rgba(246,239,221,.93);border:1px solid #b79c68;color:#443829;font-size:11px;line-height:1.55;text-align:center}
+.lounge-sign-hit{position:absolute;z-index:18;left:4%;top:43%;width:37%;height:34%;border:0;background:transparent;padding:0}
+.lounge-sign-hit::before{content:"⌕";position:absolute;left:52%;top:42%;transform:translate(-50%,-50%);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(27,54,45,.9);border:1px solid #ebd297;color:#fff2d4;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.lounge-sign-hit::after{content:attr(data-label);position:absolute;left:52%;top:calc(42% + 26px);transform:translateX(-50%);padding:6px 8px;background:rgba(20,42,35,.92);border:1px solid #d4b97b;color:#f6edd8;font-size:9px;white-space:nowrap}
+.lounge-sign-hit.hidden{display:none}
+.lounge-paper{position:fixed;z-index:45;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 28px),440px);padding:18px 16px 15px;background:#f7efde;border:1px solid #ad9461;color:#3c3126;box-shadow:0 16px 38px rgba(0,0,0,.3);display:none}
+.lounge-paper.show{display:block}
+.lounge-paper .mini{color:#806b4a;font-size:9px;letter-spacing:.14em;margin-bottom:5px}
+.lounge-paper h3{margin:0 0 9px;color:#21473c;font-size:20px;font-weight:500}
+.lounge-paper p{margin:0;font-size:12px;line-height:1.7}
+.lounge-paper-actions{display:grid;gap:8px;margin-top:14px}
+.lounge-paper-actions button{border:1px solid #9f8759;background:#173f34;color:#f5ecd8;padding:10px 12px;font-size:10px;letter-spacing:.06em}
+.lounge-sequence{position:fixed;z-index:48;inset:0;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(8,23,19,.74)}
+.lounge-sequence.show{display:flex}
+.lounge-sequence-card{width:min(100%,450px);background:#f6eedc;border:1px solid #aa8b55;box-shadow:0 18px 45px rgba(0,0,0,.34);padding:22px 18px 18px;color:#3c3127}
+.lounge-sequence-card .mini{font-size:9px;letter-spacing:.16em;color:#826e4c;margin-bottom:6px}
+.lounge-sequence-card h2{margin:0 0 10px;color:#21473c;font-size:22px;font-weight:500}
+.lounge-sequence-card p{margin:0;font-size:12px;line-height:1.75}
+.lounge-sequence-card button{width:100%;margin-top:16px;padding:11px;border:1px solid #8d7340;background:#173f34;color:#f5ecd8;letter-spacing:.08em}
+.lounge-case-start{position:fixed;z-index:50;inset:0;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(8,27,22,.78)}
+.lounge-case-start.show{display:flex}
+.lounge-case-card{width:min(100%,440px);background:#f6eedc;border:1px solid #aa8b55;box-shadow:0 18px 45px rgba(0,0,0,.34);padding:24px 18px 19px;color:#3c3127;text-align:center}
+.lounge-case-card .mini{font-size:9px;letter-spacing:.16em;color:#826e4c;margin-bottom:6px}
+.lounge-case-card h2{margin:0 0 10px;color:#21473c;font-size:25px;font-weight:500}
+.lounge-case-card p{margin:0;font-size:12px;line-height:1.75}
+.lounge-case-card button{width:100%;margin-top:16px;padding:11px;border:1px solid #8d7340;background:#173f34;color:#f5ecd8;letter-spacing:.1em}
+@media(min-width:701px){#loungeScreen.active{display:flex;flex-direction:column;align-items:center;padding:20px 0}.lounge-shell{width:min(52vw,650px)}}
+
+
+/* ---------- v1.0 LOUNGE INVESTIGATION ---------- */
+.lounge-case-badge{
+  position:absolute;
+  z-index:19;
+  left:14px;
+  top:calc(112px + env(safe-area-inset-top));
+  display:none;
+  padding:8px 10px;
+  background:rgba(245,236,216,.93);
+  border:1px solid #b49a67;
+  color:#345046;
+  font-size:9px;
+  letter-spacing:.07em;
+}
+.lounge-case-badge.show{display:block}
+
+.lounge-hotspot{
+  position:absolute;
+  z-index:18;
+  border:0;
+  background:transparent;
+  padding:0;
+  display:none;
+}
+.lounge-hotspot.show{display:block}
+.lounge-hotspot::before{
+  content:"⌕";
+  position:absolute;
+  left:50%;
+  top:42%;
+  transform:translate(-50%,-50%);
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:rgba(24,55,46,.9);
+  border:1px solid #ebd297;
+  color:#fff2d4;
+  font-size:21px;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+.lounge-hotspot::after{
+  position:absolute;
+  left:50%;
+  top:calc(42% + 24px);
+  transform:translateX(-50%);
+  padding:6px 8px;
+  background:rgba(18,44,37,.92);
+  border:1px solid #d4b97b;
+  color:#f6edd8;
+  font-size:9px;
+  white-space:nowrap;
+}
+.lounge-hotspot.signclue{left:6%;top:45%;width:28%;height:25%}
+.lounge-hotspot.signclue::after{content:"PRIVATE EVENT 안내판"}
+.lounge-hotspot.staffnote{left:58%;top:55%;width:18%;height:13%}
+.lounge-hotspot.staffnote::after{content:"전달받은 업무 지시"}
+.lounge-hotspot.original{left:68%;top:29%;width:18%;height:14%}
+.lounge-hotspot.original::after{content:"원본 업무 지시"}
+
+.lounge-clue-strip{
+  position:sticky;
+  bottom:0;
+  z-index:20;
+  width:min(100%,760px);
+  margin:0 auto;
+  display:none;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:#102f28;
+  border-top:1px solid rgba(204,181,124,.42);
+}
+.lounge-clue-strip.show{display:flex}
+.lounge-clue-count{
+  padding:8px 10px;
+  border:1px solid #a98b54;
+  color:#f4ead5;
+  font-size:10px;
+  letter-spacing:.08em;
+}
+.lounge-deduce-btn{
+  border:1px solid #a98b54;
+  background:#f3ebd8;
+  color:#27483d;
+  padding:9px 12px;
+  font-size:10px;
+  letter-spacing:.08em;
+}
+.lounge-deduce-btn:disabled{opacity:.42}
+
+.lounge-deduction-panel{
+  position:fixed;
+  z-index:60;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(7,26,21,.76);
+}
+.lounge-deduction-panel.show{display:flex}
+.lounge-deduction-card{
+  width:min(100%,470px);
+  background:#f7efde;
+  border:1px solid #a98b54;
+  box-shadow:0 18px 46px rgba(0,0,0,.35);
+  padding:22px 18px 18px;
+  color:#342b22;
+}
+.lounge-deduction-card .mini{
+  font-size:9px;
+  letter-spacing:.16em;
+  color:#826e4c;
+}
+.lounge-deduction-card h2{
+  margin:6px 0 12px;
+  color:#21473c;
+  font-size:23px;
+  font-weight:500;
+}
+.lounge-deduction-card p{
+  margin:0 0 14px;
+  font-size:12px;
+  line-height:1.65;
+  color:#5b4d3d;
+}
+.lounge-options{
+  display:grid;
+  gap:9px;
+}
+.lounge-options button{
+  border:1px solid #b39a68;
+  background:#fffaf0;
+  color:#3d3228;
+  padding:11px 12px;
+  text-align:left;
+  line-height:1.45;
+}
+.lounge-wrong{
+  display:none;
+  margin-top:14px;
+  padding-top:13px;
+  border-top:1px solid #c7b78f;
+  text-align:center;
+  line-height:1.8;
+}
+.lounge-wrong.show{display:block}
+
+.lounge-closed{
+  position:fixed;
+  z-index:65;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(12,40,33,.87);
+}
+.lounge-closed.show{display:flex}
+.lounge-closed-card{
+  width:min(100%,460px);
+  text-align:center;
+  background:#f5eddc;
+  border:1px solid #a98b54;
+  box-shadow:0 18px 50px rgba(0,0,0,.38);
+  padding:28px 20px 22px;
+  color:#352c23;
+}
+.lounge-closed-card .stamp{
+  display:inline-block;
+  padding:7px 13px;
+  border:2px solid #315747;
+  color:#315747;
+  transform:rotate(-3deg);
+  font-weight:700;
+  letter-spacing:.16em;
+  margin-bottom:15px;
+}
+.lounge-closed-card h2{
+  margin:0 0 10px;
+  color:#1d4339;
+  font-size:24px;
+  font-weight:500;
+}
+.lounge-closed-card p{
+  margin:0;
+  font-size:12px;
+  line-height:1.7;
+}
+.lounge-closed-card button{
+  width:100%;
+  margin-top:16px;
+  padding:11px;
+  border:1px solid #8d7344;
+  background:#173f34;
+  color:#f5ecd8;
+}
+
+/* ---------- STEP 6: NOTEBOOK ---------- */
+#notebookScreen{
+  min-height:100svh;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(210,188,143,.08),transparent 28%),
+    linear-gradient(180deg,#2a241d 0%,#17130f 100%);
+  color:#352b22;
+  overflow:auto;
+}
+.notebook-shell{
+  width:min(100%,980px);
+  min-height:100svh;
+  margin:0 auto;
+  padding:calc(14px + env(safe-area-inset-top)) 10px calc(18px + env(safe-area-inset-bottom));
+}
+.notebook-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.notebook-back,
+.notebook-menu-btn{
+  border:1px solid #8f7549;
+  background:#161b17;
+  color:#e9d8ae;
+  padding:9px 12px;
+  font-size:10px;
+  letter-spacing:.09em;
+}
+.notebook-title-card{
+  flex:1;
+  min-width:0;
+  text-align:center;
+  background:#efe4cb;
+  border:1px solid #b39b6a;
+  padding:10px 8px 8px;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+.notebook-title-card strong{
+  display:block;
+  color:#253d34;
+  font-size:20px;
+  letter-spacing:.08em;
+  font-weight:500;
+}
+.notebook-title-card span{
+  display:block;
+  margin-top:2px;
+  color:#8a7652;
+  font-size:9px;
+  letter-spacing:.12em;
+}
+.notebook-book{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr;
+  background:#e7dcc3;
+  border:1px solid #8e7957;
+  box-shadow:0 18px 45px rgba(0,0,0,.35);
+}
+.notebook-book::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:linear-gradient(180deg,transparent,#9d8a67 10%,#9d8a67 90%,transparent);
+  opacity:0;
+}
+.nb-page{
+  position:relative;
+  min-height:calc(100svh - 104px);
+  padding:24px 20px 28px;
+  background:
+    repeating-linear-gradient(0deg,rgba(97,76,50,.032) 0 1px,transparent 1px 5px),
+    linear-gradient(105deg,rgba(130,98,59,.04),transparent 25%),
+    #f3ead7;
+}
+.nb-page::after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(145,116,73,.20);
+  pointer-events:none;
+}
+.nb-tabs{
+  display:flex;
+  gap:5px;
+  overflow-x:auto;
+  padding:0 0 13px;
+  position:relative;
+  z-index:2;
+  scrollbar-width:none;
+}
+.nb-tabs::-webkit-scrollbar{display:none}
+.nb-tab{
+  flex:0 0 auto;
+  border:1px solid #aa9468;
+  background:#e5d6b8;
+  color:#594a37;
+  padding:7px 10px;
+  font-size:9px;
+  letter-spacing:.09em;
+}
+.nb-tab.active{
+  background:#23483d;
+  border-color:#23483d;
+  color:#f4ead4;
+}
+.nb-case-head{
+  position:relative;
+  z-index:2;
+  padding-bottom:12px;
+  margin-bottom:17px;
+  border-bottom:2px solid #9c5d4e;
+}
+.nb-case-no{
+  color:#795f3d;
+  font-size:10px;
+  letter-spacing:.14em;
+}
+.nb-case-title{
+  margin:5px 0 0;
+  color:#243d34;
+  font-size:clamp(24px,7vw,34px);
+  font-weight:500;
+  line-height:1.25;
+}
+.nb-section{
+  position:relative;
+  z-index:2;
+  margin:0 0 20px;
+}
+.nb-section h3{
+  display:inline-block;
+  margin:0 0 10px;
+  padding:4px 8px 3px;
+  background:#e5d7b7;
+  color:#4d3e2d;
+  font-size:13px;
+  font-weight:700;
+  transform:rotate(-1deg);
+}
+.nb-facts{
+  margin:0;
+  padding-left:20px;
+  color:#41362b;
+  font-size:13px;
+  line-height:1.8;
+}
+.nb-clue-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+.nb-clue{
+  position:relative;
+  background:#eee2ca;
+  border:1px solid #b6a078;
+  padding:12px 12px 11px 44px;
+  min-height:64px;
+}
+.nb-clue::before{
+  content:"";
+  position:absolute;
+  left:14px;
+  top:15px;
+  width:18px;
+  height:18px;
+  border:1px solid #7c6647;
+  border-radius:50%;
+  background:#f8f0df;
+}
+.nb-clue.found::before{
+  content:"✓";
+  display:grid;
+  place-items:center;
+  background:#365b4c;
+  color:#fff4dc;
+  border-color:#365b4c;
+  font-size:11px;
+}
+.nb-clue strong{
+  display:block;
+  color:#2e473e;
+  font-size:12px;
+  margin-bottom:3px;
+}
+.nb-clue span{
+  display:block;
+  color:#6a5b47;
+  font-size:11px;
+  line-height:1.5;
+}
+.nb-note-paper{
+  position:relative;
+  margin:16px 4px 0;
+  padding:15px 15px 14px;
+  background:#e9ddbf;
+  border:1px solid #a99365;
+  color:#3d3328;
+  font-family:'Nanum Pen Script','Nanum Brush Script','Segoe Print',cursive;
+  font-size:16px;
+  line-height:1.65;
+  transform:rotate(-1deg);
+}
+.nb-note-paper::before{
+  content:"";
+  position:absolute;
+  width:42px;
+  height:13px;
+  top:-7px;
+  left:50%;
+  transform:translateX(-50%) rotate(2deg);
+  background:rgba(191,167,114,.58);
+}
+.nb-deduce-wrap{
+  position:relative;
+  z-index:2;
+  margin-top:22px;
+  padding-top:16px;
+  border-top:1px solid #bba77e;
+  text-align:center;
+}
+.nb-deduce-status{
+  margin-bottom:9px;
+  color:#78684e;
+  font-size:11px;
+}
+.nb-deduce{
+  width:100%;
+  border:1px solid #8f7340;
+  background:#183f34;
+  color:#f4ead4;
+  min-height:46px;
+  letter-spacing:.12em;
+}
+.nb-deduce:disabled{
+  opacity:.42;
+}
+.nb-empty{
+  position:relative;
+  z-index:2;
+  padding:42px 14px;
+  text-align:center;
+  color:#807157;
+  font-size:13px;
+  line-height:1.8;
+}
+.nb-paperclip{
+  position:absolute;
+  z-index:3;
+  right:17px;
+  top:73px;
+  width:14px;
+  height:52px;
+  border:2px solid #75654e;
+  border-radius:8px;
+  transform:rotate(8deg);
+  opacity:.72;
+}
+.nb-case-list{
+  position:relative;
+  z-index:2;
+  display:grid;
+  gap:10px;
+}
+.nb-case-card{
+  border:1px solid #af986c;
+  background:#eadfc5;
+  padding:13px;
+}
+.nb-case-card strong{
+  display:block;
+  color:#24483c;
+  font-size:13px;
+}
+.nb-case-card span{
+  display:block;
+  margin-top:4px;
+  color:#74634b;
+  font-size:11px;
+}
+@media(min-width:760px){
+  .notebook-shell{padding:18px 18px 24px}
+  .notebook-book{
+    grid-template-columns:1fr 1fr;
+  }
+  .notebook-book::before{opacity:.55}
+  .nb-page{min-height:720px;padding:30px 32px}
+  .nb-clue-grid{grid-template-columns:1fr 1fr}
+}
+
+@media(min-width:820px){
+  .masthead{padding:21px 32px 17px}
+  .frame{
+    min-height:calc(100svh - 74px);
+    grid-template-columns:minmax(0,1.15fr) minmax(440px,.85fr);
+    align-items:stretch;box-shadow:0 0 50px rgba(0,0,0,.23);
+  }
+  .lobby{min-height:calc(100svh - 74px);border-bottom:0;border-right:1px solid rgba(204,181,124,.35)}
+  .desk{display:flex;align-items:center;padding:44px 46px}
+  .checkin-wrap{width:100%;max-width:530px}
+  .registration{padding:26px 25px 22px}
+  .intro{font-size:14px}
+  .prologue-shell{box-shadow:0 0 45px rgba(0,0,0,.26)}
+}
+@media(max-width:360px){
+  .details{grid-template-columns:1fr}
+  .lobby{min-height:31svh}
+  .desk{padding-left:14px;padding-right:14px}
+  .registration{padding-left:15px;padding-right:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+
+/* ---------- v1.0.2 DEDUCTION BAR VISIBILITY FIX ---------- */
+/* 모바일 브라우저 하단 UI에 가려지지 않도록 조사 바를 화면에 고정 */
+.clue-strip,
+.pool-clue-strip,
+.lounge-clue-strip{
+  position:fixed !important;
+  left:50% !important;
+  right:auto !important;
+  bottom:0 !important;
+  transform:translateX(-50%) !important;
+  width:min(100%,760px) !important;
+  margin:0 !important;
+  z-index:80 !important;
+  padding:10px 14px calc(14px + env(safe-area-inset-bottom)) !important;
+  background:#102f28 !important;
+  border-top:1px solid rgba(204,181,124,.55) !important;
+  box-shadow:0 -6px 18px rgba(0,0,0,.18);
+}
+
+/* fixed bar만큼 장소 이미지 하단 여유 확보 */
+#cafeScreen,
+#poolScreen,
+#loungeScreen{
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+}
+
+/* 추리 버튼이 배경과 섞이지 않도록 명확하게 */
+.deduce-btn,
+.pool-clue-strip button,
+.lounge-deduce-btn{
+  min-width:94px;
+  min-height:40px;
+  background:#f4ecd9 !important;
+  color:#24483d !important;
+  border:1px solid #b39459 !important;
+  opacity:1;
+  visibility:visible !important;
+  display:block !important;
+}
+
+.deduce-btn:disabled,
+.pool-clue-strip button:disabled,
+.lounge-deduce-btn:disabled{
+  opacity:.42 !important;
+  background:#ded5c2 !important;
+  color:#706a5e !important;
+}
+
+.deduce-btn.ready{
+  opacity:1 !important;
+}
+
+/* CAFÉ 기존 데스크톱 fixed 재정의와 충돌 방지 */
+@media(min-width:701px){
+  .clue-strip,
+  .pool-clue-strip,
+  .lounge-clue-strip{
+    width:min(52vw,650px) !important;
+  }
+}
+
+@media(max-width:700px){
+  .clue-strip,
+  .pool-clue-strip,
+  .lounge-clue-strip{
+    width:100vw !important;
+  }
+}
+
+
+/* ---------- v1.0.3 CLUE POPUP BUTTON FIX ---------- */
+.paper-popup,
+.pool-paper,
+.lounge-paper{
+  position:fixed !important;
+  left:50% !important;
+  right:auto !important;
+  bottom:calc(88px + env(safe-area-inset-bottom)) !important;
+  transform:translateX(-50%) !important;
+  width:min(calc(100% - 28px),470px) !important;
+  max-height:calc(100svh - 130px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+  z-index:95 !important;
+  padding-bottom:14px !important;
+}
+
+/* 팝업 내부 버튼은 항상 내용 아래에 보이도록 */
+.paper-popup .popup-close,
+.pool-paper-actions,
+.lounge-paper-actions{
+  position:sticky;
+  bottom:0;
+  z-index:3;
+  background:inherit;
+  padding-top:10px;
+  margin-top:10px;
+}
+
+/* sticky 영역 위쪽 경계 */
+.paper-popup .popup-close{
+  margin-top:14px !important;
+}
+.pool-paper-actions,
+.lounge-paper-actions{
+  border-top:1px solid rgba(166,143,93,.35);
+}
+
+/* 작은 화면에서 더 여유 있게 */
+@media(max-width:700px){
+  .paper-popup,
+  .pool-paper,
+  .lounge-paper{
+    bottom:calc(84px + env(safe-area-inset-bottom)) !important;
+    max-height:calc(100svh - 118px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  }
+}
+
+
+/* ---------- v1.1 CASE 04 UNLOCK ---------- */
+.case04-notice{
+  position:fixed;
+  z-index:100;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(7,25,20,.76);
+}
+.case04-notice.show{display:flex}
+.case04-card{
+  width:min(100%,460px);
+  background:#f6eedc;
+  border:1px solid #aa8b55;
+  box-shadow:0 18px 48px rgba(0,0,0,.36);
+  padding:24px 20px 20px;
+  color:#3a3026;
+  text-align:center;
+}
+.case04-card .mini{
+  color:#806a48;
+  font-size:9px;
+  letter-spacing:.18em;
+  margin-bottom:6px;
+}
+.case04-card h2{
+  margin:0 0 11px;
+  color:#21473c;
+  font-size:25px;
+  font-weight:500;
+}
+.case04-card p{
+  margin:0;
+  font-size:12px;
+  line-height:1.75;
+  color:#5b4d3d;
+}
+.case04-card button{
+  width:100%;
+  margin-top:16px;
+  padding:11px 12px;
+  border:1px solid #8d7340;
+  background:#173f34;
+  color:#f5ecd8;
+  letter-spacing:.1em;
+}
+.case04-badge{
+  display:none;
+  margin:12px 16px 0;
+  padding:12px 14px;
+  border:1px solid #9c8150;
+  background:#e8dcc0;
+  color:#28483d;
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+.case04-badge.show{display:block}
+.case04-badge .small{
+  display:block;
+  font-size:8px;
+  letter-spacing:.14em;
+  color:#826e4d;
+  margin-bottom:4px;
+}
+.case04-badge strong{
+  font-size:15px;
+  font-weight:600;
+}
+.case04-badge span{
+  display:block;
+  margin-top:5px;
+  font-size:10px;
+  color:#6b5b45;
+}
+.guide-place.garden-open{
+  background:rgba(44,80,66,.055);
+}
+.guide-place.garden-open .guide-hand{
+  color:#8a4e43;
+  font-weight:700;
+}
+
+
+/* ---------- v1.1.4 CAFÉ FLOW ---------- */
+#cafeScreen .hotspot.is-hidden{
+  display:none !important;
+}
+
+
+/* ---------- v1.1.5 POOL FOLLOW-UP FLOW ---------- */
+.pool-followup{
+  position:absolute;
+  z-index:18;
+  left:12%;
+  top:38%;
+  width:22%;
+  height:13%;
+  border:0;
+  background:transparent;
+  padding:0;
+  display:none;
+}
+.pool-followup.show{display:block}
+.pool-followup::before{
+  content:"⌕";
+  position:absolute;
+  left:50%;
+  top:42%;
+  transform:translate(-50%,-50%);
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:rgba(23,63,52,.88);
+  border:1px solid #ebd297;
+  color:#fff2d4;
+  font-size:22px;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+.pool-followup::after{
+  content:"저쪽에서 일이 생긴 것 같다";
+  position:absolute;
+  left:50%;
+  top:calc(42% + 25px);
+  transform:translateX(-50%);
+  padding:6px 8px;
+  background:rgba(18,55,46,.9);
+  border:1px solid #d4b97b;
+  color:#f6edd8;
+  font-size:9px;
+  white-space:nowrap;
+}
+
+
+/* ---------- STEP 8A: GARDEN LOCATION (NORMAL) ---------- */
+#gardenScreen{
+  min-height:100svh;
+  background:#13251e;
+  overflow:auto;
+  color:#f5ecd8;
+}
+.garden-shell{
+  position:relative;
+  width:min(100vw,760px);
+  aspect-ratio:9/16;
+  margin:0 auto;
+  overflow:hidden;
+  background:url("images/image_55c837e2289c.png") center center/cover no-repeat;
+  box-shadow:0 10px 35px rgba(0,0,0,.28);
+}
+.garden-nav{
+  position:absolute;
+  z-index:10;
+  top:max(12px,env(safe-area-inset-top));
+  left:12px;
+}
+.garden-nav button{
+  border:1px solid rgba(210,180,118,.75);
+  background:rgba(18,35,29,.88);
+  color:#f3e7c9;
+  padding:10px 14px;
+  font-family:Georgia,"Times New Roman",serif;
+  letter-spacing:.08em;
+  box-shadow:0 4px 14px rgba(0,0,0,.22);
+}
+.garden-title{
+  position:absolute;
+  z-index:8;
+  top:max(14px,env(safe-area-inset-top));
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:58%;
+  padding:8px 16px 9px;
+  border:1px solid rgba(190,157,94,.7);
+  background:rgba(247,239,216,.91);
+  color:#173b31;
+  text-align:center;
+  font-family:Georgia,"Times New Roman",serif;
+  letter-spacing:.12em;
+  box-shadow:0 4px 15px rgba(0,0,0,.16);
+}
+.garden-title small{
+  display:block;
+  margin-bottom:2px;
+  font-size:8px;
+  letter-spacing:.18em;
+}
+.garden-title strong{
+  display:block;
+  font-size:18px;
+  font-weight:500;
+}
+.garden-caption{
+  position:absolute;
+  z-index:8;
+  left:50%;
+  bottom:20px;
+  transform:translateX(-50%);
+  width:calc(100% - 34px);
+  padding:13px 16px;
+  border:1px solid rgba(194,161,98,.7);
+  background:rgba(18,35,29,.88);
+  color:#f5ecd8;
+  text-align:center;
+  font-size:11px;
+  line-height:1.65;
+  box-shadow:0 4px 16px rgba(0,0,0,.25);
+}
+.garden-caption strong{
+  display:block;
+  margin-bottom:3px;
+  color:#d9bd82;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:10px;
+  letter-spacing:.15em;
+}
+@media(min-width:701px){
+  #gardenScreen.active{display:flex;flex-direction:column;align-items:center;padding:20px 0}
+  .garden-shell{width:min(52vw,650px)}
+}
+
+
+/* ---------- v1.2 CASE 04 GARDEN SUNSET ---------- */
+.garden-shell.case04-active{
+  background-image:url("images/image_7575a4e34f24.png") !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+}
+
+
+/* ---------- v1.3 CASE 04 GARDEN TRACKING ---------- */
+.case04-garden-badge{
+  position:absolute;
+  z-index:16;
+  left:14px;
+  top:calc(66px + env(safe-area-inset-top));
+  display:none;
+  padding:8px 10px;
+  background:rgba(245,236,216,.94);
+  border:1px solid #b49a67;
+  color:#345046;
+  font-size:9px;
+  letter-spacing:.07em;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+.case04-garden-badge.show{display:block}
+
+.garden-clue{
+  position:absolute;
+  z-index:17;
+  border:0;
+  background:transparent;
+  padding:0;
+  display:none;
+}
+.garden-clue.show{display:block}
+.garden-clue::before{
+  content:"⌕";
+  position:absolute;
+  left:50%;
+  top:42%;
+  transform:translate(-50%,-50%);
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:rgba(21,56,46,.9);
+  border:1px solid #ebd297;
+  color:#fff2d4;
+  font-size:21px;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+}
+.garden-clue::after{
+  position:absolute;
+  left:50%;
+  top:calc(42% + 24px);
+  transform:translateX(-50%);
+  padding:6px 8px;
+  background:rgba(18,48,40,.92);
+  border:1px solid #d4b97b;
+  color:#f6edd8;
+  font-size:9px;
+  white-space:nowrap;
+}
+.garden-clue.paw{left:39%;top:67%;width:18%;height:12%}
+.garden-clue.paw::after{content:"작은 발자국"}
+.garden-clue.fur{left:18%;top:48%;width:17%;height:13%}
+.garden-clue.fur::after{content:"꽃잎 사이의 털"}
+.garden-clue.pot{left:70%;top:42%;width:18%;height:14%}
+.garden-clue.pot::after{content:"살짝 밀린 화분"}
+
+.garden-clue.examined::before{
+  background:rgba(121,98,57,.9);
+}
+
+.garden-case-paper{
+  position:fixed;
+  z-index:95;
+  left:50%;
+  bottom:calc(86px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  width:min(calc(100% - 28px),470px);
+  max-height:calc(100svh - 130px);
+  overflow:auto;
+  display:none;
+  padding:18px 16px 15px;
+  background:#f7efde;
+  border:1px solid #ad9461;
+  color:#3c3126;
+  box-shadow:0 16px 38px rgba(0,0,0,.3);
+}
+.garden-case-paper.show{display:block}
+.garden-case-paper .mini{
+  color:#806b4a;
+  font-size:9px;
+  letter-spacing:.14em;
+  margin-bottom:5px;
+}
+.garden-case-paper h3{
+  margin:0 0 9px;
+  color:#21473c;
+  font-size:20px;
+  font-weight:500;
+}
+.garden-case-paper p{
+  margin:0;
+  font-size:12px;
+  line-height:1.7;
+}
+.garden-case-paper button{
+  position:sticky;
+  bottom:0;
+  width:100%;
+  margin-top:14px;
+  padding:10px 12px;
+  border:1px solid #9f8759;
+  background:#173f34;
+  color:#f5ecd8;
+  font-size:10px;
+}
+
+.garden-case-strip{
+  position:fixed;
+  z-index:80;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  width:min(100%,760px);
+  display:none;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px calc(14px + env(safe-area-inset-bottom));
+  background:#102f28;
+  border-top:1px solid rgba(204,181,124,.55);
+  box-shadow:0 -6px 18px rgba(0,0,0,.18);
+}
+.garden-case-strip.show{display:flex}
+.garden-case-strip .count{
+  padding:8px 10px;
+  border:1px solid #a98b54;
+  color:#f4ead5;
+  font-size:10px;
+  letter-spacing:.08em;
+}
+.garden-case-strip button{
+  min-width:118px;
+  min-height:40px;
+  border:1px solid #b39459;
+  background:#f4ecd9;
+  color:#24483d;
+  font-size:10px;
+  letter-spacing:.08em;
+}
+.garden-case-strip button:disabled{
+  opacity:.42;
+  background:#ded5c2;
+  color:#706a5e;
+}
+
+.garden-path-ready{
+  position:fixed;
+  z-index:100;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(7,26,21,.76);
+}
+.garden-path-ready.show{display:flex}
+.garden-path-card{
+  width:min(100%,450px);
+  background:#f6eedc;
+  border:1px solid #aa8b55;
+  box-shadow:0 18px 46px rgba(0,0,0,.35);
+  padding:23px 19px 19px;
+  color:#3a3026;
+  text-align:center;
+}
+.garden-path-card .mini{
+  color:#806a48;
+  font-size:9px;
+  letter-spacing:.17em;
+  margin-bottom:6px;
+}
+.garden-path-card h2{
+  margin:0 0 10px;
+  color:#21473c;
+  font-size:24px;
+  font-weight:500;
+}
+.garden-path-card p{
+  margin:0;
+  font-size:12px;
+  line-height:1.75;
+}
+.garden-path-card button{
+  width:100%;
+  margin-top:16px;
+  padding:11px 12px;
+  border:1px solid #8d7340;
+  background:#173f34;
+  color:#f5ecd8;
+  letter-spacing:.09em;
+}
+
+@media(min-width:701px){
+  .garden-case-strip{width:min(52vw,650px)}
+}
+
+
+/* ---------- v1.3.1 CASE 04 UI SCOPE FIX ---------- */
+#gardenScreen:not(.active) .garden-case-paper,
+#gardenScreen:not(.active) .garden-case-strip,
+#gardenScreen:not(.active) .garden-path-ready{
+  display:none !important;
+}
+
+
+/* ---------- v1.4 EVENT SPACE ---------- */
+#eventSpaceScreen{
+  min-height:100svh;
+  background:#101912;
+  overflow:auto;
+  color:#f4ead6;
+}
+.event-space-shell{
+  position:relative;
+  width:min(100vw,760px);
+  aspect-ratio:9/16;
+  margin:0 auto;
+  overflow:hidden;
+  background:url("images/image_0ce3ae63a0a1.png") center center/cover no-repeat;
+  box-shadow:0 10px 35px rgba(0,0,0,.32);
+}
+.event-space-nav{
+  position:absolute;
+  z-index:14;
+  top:max(12px,env(safe-area-inset-top));
+  left:12px;
+}
+.event-space-nav button{
+  border:1px solid rgba(210,180,118,.75);
+  background:rgba(17,26,21,.9);
+  color:#f3e7c9;
+  padding:10px 14px;
+  font-family:Georgia,"Times New Roman",serif;
+  letter-spacing:.08em;
+  box-shadow:0 4px 14px rgba(0,0,0,.22);
+}
+.event-space-title{
+  position:absolute;
+  z-index:12;
+  top:max(14px,env(safe-area-inset-top));
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:62%;
+  padding:8px 16px 9px;
+  border:1px solid rgba(190,157,94,.7);
+  background:rgba(247,239,216,.92);
+  color:#173b31;
+  text-align:center;
+  font-family:Georgia,"Times New Roman",serif;
+  letter-spacing:.10em;
+  box-shadow:0 4px 15px rgba(0,0,0,.16);
+}
+.event-space-title small{
+  display:block;
+  margin-bottom:2px;
+  font-size:8px;
+  letter-spacing:.18em;
+}
+.event-space-title strong{
+  display:block;
+  font-size:17px;
+  font-weight:500;
+}
+.event-cat-hit{
+  position:absolute;
+  z-index:16;
+  left:43%;
+  top:50%;
+  width:18%;
+  height:18%;
+  border:0;
+  background:transparent;
+  padding:0;
+}
+.event-cat-hit::before{
+  content:"⌕";
+  position:absolute;
+  left:50%;
+  top:44%;
+  transform:translate(-50%,-50%);
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:rgba(21,56,46,.9);
+  border:1px solid #ebd297;
+  color:#fff2d4;
+  font-size:22px;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+}
+.event-cat-hit::after{
+  content:"고양이";
+  position:absolute;
+  left:50%;
+  top:calc(44% + 26px);
+  transform:translateX(-50%);
+  padding:6px 8px;
+  background:rgba(18,48,40,.92);
+  border:1px solid #d4b97b;
+  color:#f6edd8;
+  font-size:9px;
+  white-space:nowrap;
+}
+.event-cat-hit.hidden{display:none}
+
+.event-paper{
+  position:fixed;
+  z-index:110;
+  left:50%;
+  bottom:calc(22px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  width:min(calc(100% - 28px),470px);
+  max-height:calc(100svh - 70px);
+  overflow:auto;
+  display:none;
+  padding:19px 17px 16px;
+  background:#f7efde;
+  border:1px solid #ad9461;
+  color:#3c3126;
+  box-shadow:0 16px 40px rgba(0,0,0,.34);
+}
+.event-paper.show{display:block}
+.event-paper .mini{
+  color:#806b4a;
+  font-size:9px;
+  letter-spacing:.14em;
+  margin-bottom:5px;
+}
+.event-paper h3{
+  margin:0 0 9px;
+  color:#21473c;
+  font-size:21px;
+  font-weight:500;
+}
+.event-paper p{
+  margin:0;
+  font-size:12px;
+  line-height:1.75;
+}
+.event-paper button{
+  width:100%;
+  margin-top:15px;
+  padding:11px 12px;
+  border:1px solid #8f7548;
+  background:#173f34;
+  color:#f5ecd8;
+  letter-spacing:.08em;
+}
+.event-reveal{
+  position:fixed;
+  z-index:120;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(10,24,19,.82);
+}
+.event-reveal.show{display:flex}
+.event-reveal-card{
+  width:min(100%,470px);
+  background:#f7efde;
+  border:1px solid #ad9461;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+  padding:24px 20px 20px;
+  text-align:center;
+  color:#3c3126;
+}
+.event-reveal-card .mini{
+  color:#806b4a;
+  font-size:9px;
+  letter-spacing:.16em;
+  margin-bottom:6px;
+}
+.event-reveal-card h2{
+  margin:0 0 12px;
+  color:#21473c;
+  font-size:24px;
+  font-weight:500;
+}
+.event-reveal-card p{
+  margin:0;
+  font-size:12px;
+  line-height:1.8;
+}
+.event-reveal-card .staff-line{
+  margin:14px 0 0;
+  padding:12px 10px;
+  border-top:1px solid #c7b78f;
+  border-bottom:1px solid #c7b78f;
+  font-size:15px;
+  color:#6d4d3a;
+}
+.event-reveal-card button{
+  width:100%;
+  margin-top:16px;
+  padding:11px;
+  border:1px solid #8f7548;
+  background:#173f34;
+  color:#f5ecd8;
+  letter-spacing:.08em;
+}
+
+@media(min-width:701px){
+  #eventSpaceScreen.active{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:20px 0;
+  }
+  .event-space-shell{width:min(52vw,650px)}
+}
+
+
+/* v1.5 gratitude + ending */
+#gratitudeScreen,#case04ClosedScreen,#endingScreen{min-height:100svh;background:#101813;color:#f5ecd8}
+.gratitude-shell{position:relative;width:min(100vw,760px);aspect-ratio:9/16;margin:0 auto;overflow:hidden;background:url("images/image_46ee712c2875.png") center/cover no-repeat}
+.gratitude-card{position:absolute;z-index:10;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 28px),470px);padding:18px 17px 16px;background:rgba(247,239,222,.96);border:1px solid #ad9461;color:#3c3126;box-shadow:0 16px 40px rgba(0,0,0,.34)}
+.gratitude-card .mini{color:#806b4a;font-size:9px;letter-spacing:.14em;margin-bottom:5px} .gratitude-card h3{margin:0 0 9px;color:#21473c;font-size:20px;font-weight:500} .gratitude-card p{margin:0;font-size:12px;line-height:1.78} .gratitude-card .effect{font-size:22px;text-align:center;color:#6d4d3a;margin:4px 0 12px}
+.gratitude-card button,.thankyou-inner button,.case04-final-card button,.ending-card button{width:100%;margin-top:15px;padding:11px;border:1px solid #8d7340;background:#173f34;color:#f5ecd8;letter-spacing:.08em}
+.memo-reveal{margin-top:12px;padding:12px 11px;background:#eadfc8;border:1px solid #b49a67;line-height:1.65} .memo-reveal .old{color:#776b5b;text-decoration:line-through} .memo-reveal .new{display:block;margin-top:5px;color:#8c4f45;font-weight:700}
+.thankyou-card{position:fixed;z-index:130;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(9,20,16,.78)} .thankyou-card.show{display:flex}
+.thankyou-inner{width:min(100%,500px);padding:32px 22px 24px;text-align:center;background:#f6eedc;border:1px solid #aa8b55;box-shadow:0 20px 52px rgba(0,0,0,.4);color:#3b3027} .thankyou-inner .thank{font-family:Georgia,serif;font-size:32px;letter-spacing:.12em;color:#21473c} .thankyou-inner .kind{margin-top:10px;font-family:Georgia,serif;font-size:16px;line-height:1.6} .thankyou-inner .hotel{margin-top:18px;font-size:10px;letter-spacing:.18em;color:#846e4d}
+#case04ClosedScreen.active,#endingScreen.active{display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.case04-final-card,.ending-card{width:min(100%,520px);background:#f4ecd9;border:1px solid #a98b54;box-shadow:0 18px 48px rgba(0,0,0,.34);color:#3a3026;padding:26px 20px 22px;text-align:center}
+.case04-final-card .stamp{display:inline-block;margin-bottom:15px;padding:7px 14px;border:2px solid #315747;color:#315747;font-weight:700;letter-spacing:.15em;transform:rotate(-3deg)} .case04-final-card h2{margin:0;color:#21473c;font-size:24px;font-weight:500} .case04-final-card p{margin:12px 0 0;font-size:12px;line-height:1.75}
+.final-memos{margin-top:18px;display:grid;gap:9px;text-align:left} .final-memo{padding:11px 12px;background:#e8dcc0;border:1px solid #b49a67;line-height:1.55} .final-memo .from{font-size:9px;color:#79694f;text-decoration:line-through} .final-memo .to{margin-top:4px;color:#2d5145;font-weight:700}
+.ending-card .goal-label{font-size:9px;letter-spacing:.16em;color:#806a48} .ending-card .goal{margin-top:7px;font-size:23px;color:#21473c;font-weight:600} .ending-card .fail{display:block;width:max-content;margin:12px auto 4px;font-size:34px;color:#8b4f45;transform:rotate(-7deg);font-family:"Comic Sans MS","Segoe Print",cursive;border-bottom:2px solid #8b4f45} .ending-card .ending-line{margin:22px 0 0;font-size:13px;line-height:1.8} .ending-card .game-title{margin-top:28px;padding-top:20px;border-top:1px solid #c2af82;font-size:21px;color:#21473c} .ending-card .the-end{margin-top:8px;font-family:Georgia,serif;letter-spacing:.22em;font-size:14px;color:#806a48}
+@media(min-width:701px){#gratitudeScreen.active{display:flex;flex-direction:column;align-items:center;padding:20px 0} .gratitude-shell{width:min(52vw,650px)}}
+
+
+/* ---------- v1.5.2 CAFÉ ORDER SHEET POPUP ---------- */
+.cafe-order-sheet{
+  position:fixed;
+  z-index:120;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:min(calc(100% - 30px),470px);
+  max-height:calc(100svh - 50px);
+  overflow:auto;
+  display:none;
+  background:#f6f0df;
+  border:1px solid #ad9461;
+  color:#3e3429;
+  box-shadow:0 18px 48px rgba(0,0,0,.36);
+  padding:20px 18px 16px;
+}
+.cafe-order-sheet.show{display:block}
+.cafe-order-sheet .sheet-head{
+  text-align:center;
+  padding-bottom:12px;
+  border-bottom:1px solid #b9a77d;
+}
+.cafe-order-sheet .sheet-head .mini{
+  font-size:9px;
+  letter-spacing:.15em;
+  color:#806b4a;
+}
+.cafe-order-sheet .sheet-head h3{
+  margin:5px 0 0;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:22px;
+  color:#24483d;
+  font-weight:500;
+}
+.cafe-order-lines{
+  margin-top:14px;
+  font-family:"Courier New",monospace;
+  font-size:12px;
+  line-height:1.75;
+}
+.cafe-order-row{
+  display:grid;
+  grid-template-columns:68px 1fr;
+  gap:9px;
+  padding:8px 0;
+  border-bottom:1px dashed rgba(135,113,74,.38);
+}
+.cafe-order-row:last-child{border-bottom:0}
+.cafe-order-time{
+  color:#806b4a;
+  white-space:nowrap;
+}
+.cafe-order-room{
+  font-weight:700;
+}
+.cafe-order-sub{
+  display:block;
+  padding-left:13px;
+  color:#655747;
+}
+.cafe-order-sheet button{
+  width:100%;
+  margin-top:16px;
+  padding:11px 12px;
+  border:1px solid #8d7340;
+  background:#173f34;
+  color:#f5ecd8;
+  letter-spacing:.08em;
+}
+
+
+/* v1.5.3 NOTEBOOK CAFÉ */
+.nb-doc-open{margin-top:9px;padding:7px 10px;border:1px solid #9f875c;background:#f5ecd7;color:#315447;font-size:10px}
+.nb-order-viewer{position:fixed;z-index:180;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,22,18,.62)}
+.nb-order-viewer.show{display:flex}
+.nb-order-paper{width:min(100%,470px);max-height:calc(100svh - 40px);overflow:auto;background:#f6f0df;border:1px solid #ad9461;color:#3e3429;box-shadow:0 18px 48px rgba(0,0,0,.38);padding:20px 18px 16px}
+.nb-order-paper .sheet-head{text-align:center;padding-bottom:12px;border-bottom:1px solid #b9a77d}
+.nb-order-paper .sheet-head .mini{font-size:9px;letter-spacing:.15em;color:#806b4a}
+.nb-order-paper .sheet-head h3{margin:5px 0 0;font-family:Georgia,serif;font-size:22px;color:#24483d;font-weight:500}
+.nb-order-paper button{width:100%;margin-top:16px;padding:11px;border:1px solid #8d7340;background:#173f34;color:#f5ecd8}
+.nb-memo-question{font-family:"Segoe Print","Comic Sans MS",cursive;font-size:18px;color:#65513c;transform:rotate(-1deg);padding:8px 4px}
+.nb-memo-resolved .old{text-decoration:line-through;color:#7a6a56}
+.nb-memo-resolved .new{display:block;margin-top:8px;color:#8b4f45;font-weight:700;font-family:"Segoe Print","Comic Sans MS",cursive}
+
+
+/* ---------- v1.5.6 POOL STAFF ROUTE DOCUMENT ---------- */
+.pool-route-doc{
+  position:fixed;
+  z-index:145;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:rgba(15,22,18,.64);
+}
+.pool-route-doc.show{display:flex}
+.pool-route-paper{
+  width:min(100%,500px);
+  max-height:calc(100svh - 32px);
+  overflow:auto;
+  padding:15px;
+  background:#f6f0df;
+  border:1px solid #ad9461;
+  color:#3e3429;
+  box-shadow:0 18px 48px rgba(0,0,0,.4);
+}
+.pool-route-paper .mini{
+  margin-bottom:8px;
+  color:#806b4a;
+  font-size:9px;
+  letter-spacing:.14em;
+}
+.pool-route-paper img{
+  display:block;
+  width:100%;
+  height:auto;
+  border:1px solid #b9a77d;
+}
+.pool-route-paper p{
+  margin:12px 2px 0;
+  font-size:12px;
+  line-height:1.7;
+}
+.pool-route-paper button{
+  width:100%;
+  margin-top:14px;
+  padding:11px;
+  border:1px solid #8d7340;
+  background:#173f34;
+  color:#f5ecd8;
+}
+
+
+/* ---------- v1.5.7 NOTEBOOK POOL ROUTE VIEWER ---------- */
+.nb-pool-route-open{
+  margin-top:9px;
+  padding:7px 10px;
+  border:1px solid #9f875c;
+  background:#f5ecd7;
+  color:#315447;
+  font-size:10px;
+  letter-spacing:.04em;
+}
+
+
+/* ---------- v1.5.8 LOUNGE WORK ORDER DOCUMENTS ---------- */
+.lounge-workdoc{
+  position:fixed;
+  z-index:150;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(15,22,18,.64);
+}
+.lounge-workdoc.show{display:flex}
+.lounge-workdoc-paper{
+  width:min(100%,470px);
+  max-height:calc(100svh - 36px);
+  overflow:auto;
+  background:#f6f0df;
+  border:1px solid #ad9461;
+  color:#3e3429;
+  box-shadow:0 18px 48px rgba(0,0,0,.4);
+  padding:20px 18px 16px;
+}
+.lounge-workdoc-head{
+  text-align:center;
+  padding-bottom:12px;
+  border-bottom:1px solid #b9a77d;
+}
+.lounge-workdoc-head .hotel{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:18px;
+  color:#24483d;
+  letter-spacing:.1em;
+}
+.lounge-workdoc-head .sub{
+  margin-top:4px;
+  font-size:10px;
+  letter-spacing:.16em;
+  color:#806b4a;
+}
+.lounge-workdoc-rows{
+  margin-top:15px;
+  display:grid;
+  gap:10px;
+  font-size:12px;
+}
+.lounge-workdoc-row{
+  display:grid;
+  grid-template-columns:92px 1fr;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px dashed rgba(135,113,74,.38);
+}
+.lounge-workdoc-label{
+  color:#756248;
+  font-weight:700;
+}
+.lounge-redacted{
+  display:inline-block;
+  min-width:118px;
+  height:1.25em;
+  vertical-align:middle;
+  background:repeating-linear-gradient(135deg,#4b4740 0 6px,#2d2b28 6px 12px);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);
+}
+.lounge-workdoc-note{
+  margin-top:14px;
+  padding:10px 11px;
+  background:#eadfc8;
+  border:1px solid #b49a67;
+  font-size:11px;
+  line-height:1.6;
+}
+.lounge-workdoc-paper button{
+  width:100%;
+  margin-top:16px;
+  padding:11px;
+  border:1px solid #8d7340;
+  background:#173f34;
+  color:#f5ecd8;
+}
+.nb-lounge-doc-open{
+  margin-top:9px;
+  padding:7px 10px;
+  border:1px solid #9f875c;
+  background:#f5ecd7;
+  color:#315447;
+  font-size:10px;
+}
+
+
+/* ---------- v1.5.10 CHECK-IN ROOM ONLY ---------- */
+.room-only-details{
+  grid-template-columns:1fr;
+}
+
+
+/* ---------- v1.5.11 DEDUCTION NOTEBOOK ---------- */
+.deduction-notebook-btn{
+  position:absolute;
+  top:14px;
+  right:14px;
+  z-index:8;
+  padding:8px 11px;
+  border:1px solid #a98b54;
+  background:#173f34;
+  color:#f5ecd8;
+  font-size:10px;
+  letter-spacing:.08em;
+}
+
+
+/* ---------- v1.5.12_pool_1 : POOL magnifier states only ---------- */
+/* 조사 전: 기존 녹색 유지 */
+.pool-hotspot::before{
+  background:rgba(23,63,52,.88);
+}
+.pool-hotspot::after{
+  background:rgba(18,55,46,.90);
+}
+
+/* 조사 후: 돋보기 + 라벨만 갈색으로 변경 */
+.pool-hotspot.investigated::before{
+  background:rgba(112,84,48,.90);
+}
+.pool-hotspot.investigated::after{
+  background:rgba(96,72,43,.90);
+}
+
+
+/* ---------- v1.5.12_pool_lounge_1 : LOUNGE magnifier states only ---------- */
+/* 조사 전: 기존 녹색 유지 */
+.lounge-hotspot::before{
+  background:rgba(24,55,46,.90);
+}
+.lounge-hotspot::after{
+  background:rgba(18,44,37,.92);
+}
+
+/* 조사 후: 돋보기 + 라벨만 갈색으로 변경 */
+.lounge-hotspot.investigated::before{
+  background:rgba(112,84,48,.90);
+}
+.lounge-hotspot.investigated::after{
+  background:rgba(96,72,43,.90);
+}
+
+
+/* CASE 04 surprise reveal */
+.gratitude-reveal-hit{position:absolute;z-index:12;left:50%;top:61%;transform:translate(-50%,-50%);width:42px;height:42px;border:0;background:transparent;padding:0;display:none}
+.gratitude-reveal-hit.show{display:block}
+.gratitude-reveal-hit::before{content:"⌕";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:rgba(24,55,46,.90);border:1px solid #ebd297;color:#fff2d4;font-size:21px;box-shadow:0 4px 12px rgba(0,0,0,.20)}
+
+/* ---------- ROOM : view + return only ---------- */
+#roomScreen{
+  position:relative;
+  min-height:100svh;
+  background:#102f28;
+}
+.room-scene{
+  position:relative;
+  width:100%;
+  min-height:100svh;
+  background-image:url("images/image_4ba927c3f049.png");
+  background-size:cover;
+  background-position:center;
+}
+.room-back{
+  position:absolute;
+  z-index:5;
+  top:18px;
+  left:18px;
+  min-height:54px;
+  padding:0 22px;
+  border:1px solid rgba(219,193,139,.72);
+  background:rgba(18,55,46,.92);
+  color:#f5ead0;
+  font:inherit;
+  font-size:16px;
+  letter-spacing:.08em;
+}
+
+
+/* ---------- PC CHECK-IN STABILITY ---------- */
+@media (min-width: 900px){
+  #checkinScreen{
+    min-height:100vh;
+    overflow:auto;
+  }
+
+  #checkinScreen .frame{
+    grid-template-columns:minmax(0, 1fr) minmax(430px, 520px);
+    min-height:calc(100vh - 66px);
+    align-items:stretch;
+  }
+
+  #checkinScreen .lobby{
+    min-height:calc(100vh - 66px);
+    border-bottom:0;
+    border-right:1px solid rgba(204,181,124,.35);
+  }
+
+  #checkinScreen .desk{
+    position:relative;
+    z-index:2;
+    min-height:calc(100vh - 66px);
+    overflow:visible;
+    display:flex;
+    align-items:center;
+    padding:32px 28px;
+  }
+
+  #checkinScreen .checkin-wrap{
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    position:relative;
+    z-index:3;
+  }
+
+  #checkinScreen .registration,
+  #checkinScreen form,
+  #checkinScreen .checkin-btn,
+  #checkinScreen .name-input{
+    position:relative;
+    z-index:4;
+    pointer-events:auto !important;
+  }
+
+  #checkinScreen .registration::before{
+    pointer-events:none !important;
+  }
+
+  #checkinScreen .lobby,
+  #checkinScreen .lobby::before,
+  #checkinScreen .lobby::after{
+    pointer-events:none;
+  }
+
+  #checkinScreen .checkin-btn{
+    cursor:pointer;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- STEP 2: TITLE -->
+<section id="titleScreen" class="screen active" aria-label="타이틀 화면">
+  <div class="title-hotel-bg" aria-hidden="true"></div>
+  <div class="title-inner">
+    <div class="hotel-mark" aria-hidden="true">B</div>
+    <div class="title-hotel">BAKER HOTEL</div>
+    <h1 class="game-title">완벽한<br>휴가를 위하여</h1>
+    <div class="title-rule" aria-hidden="true"></div>
+    <div class="title-actions">
+      <button class="title-btn primary" id="newGameBtn" type="button">NEW GAME</button>
+      <button class="title-btn secondary" id="continueBtn" type="button" disabled>CONTINUE</button>
+    </div>
+    <div class="title-note">A PERFECT HOLIDAY</div>
+  </div>
+</section>
+
+<!-- STEP 2: PROLOGUE -->
+<section id="prologueScreen" class="screen" aria-label="프롤로그">
+  <div class="prologue-shell">
+    <div class="prologue-top">
+      <div class="prologue-label">✦ PROLOGUE ✦</div>
+      <button class="skip-btn" id="skipPrologue" type="button">SKIP »</button>
+    </div>
+
+    <article class="prologue-slide one active" data-slide="0">
+      <button class="prologue-next-zone" type="button" aria-label="다음 장면"></button>
+      <div class="prologue-copy">
+        <div class="prologue-num">01 — 휴가의 시작</div>
+        <h2>오래 기다렸던 휴가.</h2>
+        <p>목적지는 조용한 호텔.<br>이번에는 정말 쉬기만 할 생각이다.</p>
+      </div>
+    </article>
+
+    <article class="prologue-slide two" data-slide="1">
+      <button class="prologue-next-zone" type="button" aria-label="다음 장면"></button>
+      <div class="prologue-copy">
+        <div class="prologue-num">02 — 호텔 도착</div>
+        <h2>BAKER HOTEL</h2>
+        <p>완벽한 날씨.<br>완벽한 호텔.<br><br>모든 걸 즐기기에 더할 나위 없이 완벽하다.</p>
+      </div>
+    </article>
+
+    <article class="prologue-slide three" data-slide="2">
+      <button class="prologue-next-zone" type="button" aria-label="체크인 화면으로"></button>
+      <div class="prologue-copy">
+        <div class="prologue-num">03 — 다짐</div>
+        <h2>이번 휴가의 목표는 단 하나.</h2>
+        <p>아무 일도 하지 않고 쉬는 것.</p>
+        <span class="hand-note">절대 일하지 않기.</span>
+      </div>
+    </article>
+
+    <div class="prologue-dots" aria-label="프롤로그 진행">
+      <button class="dot active" type="button" data-go="0" aria-label="1번째 장면"></button>
+      <button class="dot" type="button" data-go="1" aria-label="2번째 장면"></button>
+      <button class="dot" type="button" data-go="2" aria-label="3번째 장면"></button>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 1: CHECK-IN -->
+<section id="checkinScreen" class="screen" aria-label="체크인 화면">
+  <header class="masthead">
+    <div class="hotel">BAKER HOTEL</div>
+    <div class="place">WELCOME TO YOUR PERFECT HOLIDAY</div>
+  </header>
+
+  <section class="frame">
+    <div class="lobby" role="img" aria-label="클래식 호텔 로비를 연상시키는 장식 배경">
+      <div class="lobby-caption">WELCOME TO BAKER HOTEL</div>
+    </div>
+
+    <div class="desk">
+      <div class="checkin-wrap">
+        <div class="eyebrow">FRONT DESK · ARRIVAL</div>
+        <h1 class="checkin-title">CHECK-IN</h1>
+        <p class="intro">오래 기다렸던 휴가가 시작됩니다. 체크인을 위해 이름을 적어주세요.</p>
+
+        <form class="registration" id="checkinForm" autocomplete="off">
+          <div class="card-head">
+            <div class="small">BAKER HOTEL</div>
+            <div class="title">REGISTRATION CARD</div>
+          </div>
+
+          <label class="field-label" for="guestName">GUEST NAME</label>
+          <input class="name-input" id="guestName" name="guestName" type="text" maxlength="24"
+                 placeholder="성함을 입력해주세요" aria-describedby="message" />
+
+          <div class="details room-only-details" aria-label="객실 정보">
+            <div class="detail">
+              <span>Room</span>
+              <strong>221-B</strong>
+            </div>
+          </div>
+          <button class="checkin-btn" type="submit">CHECK IN</button>
+          <div class="message" id="message" aria-live="polite"></div>
+          <button class="checkin-btn" id="openGuideBtn" type="button" style="display:none;margin-top:10px;background:#f2ead7;color:#173f34;border-color:#9a8151;">STAY GUIDE 열기</button>
+        </form>
+
+        <p class="note">현재 구현 범위: TITLE → PROLOGUE → CHECK-IN → STAY GUIDE → CAFÉ 사건/조사 → NOTEBOOK · v0.6.1</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+
+
+
+
+<!-- STEP 7A: POOL PRE-CASE -->
+<section id="poolScreen" class="screen" aria-label="수영장">
+  <main class="pool-shell">
+    <div class="pool-nav">
+      <button id="poolGuideBtn" type="button">← STAY GUIDE</button>
+      <button id="poolNotebookBtn" type="button">NOTEBOOK</button>
+    </div>
+    <div class="pool-title">BAKER HOTEL · POOL</div>
+    <div class="pool-status" id="poolStatus">선물상자를 직원에게 맡겼다.</div>
+    <button class="pool-gift" id="poolGiftHotspot" type="button" aria-label="선물상자 조사"></button>
+    <button class="pool-followup" id="poolFollowupHotspot" type="button" aria-label="직원 쪽 상황 확인"></button>
+
+    <div class="pool-case-badge" id="poolCaseBadge"></div>
+    <button class="pool-hotspot guest" id="poolGuestHotspot" type="button" aria-label="투숙객의 선물 특징"></button>
+    <button class="pool-hotspot spot" id="poolSpotHotspot" type="button" aria-label="선물이 있던 위치"></button>
+    <button class="pool-hotspot staffroute" id="poolStaffRouteHotspot" type="button" aria-label="직원 이동 동선"></button>
+    <div class="pool-caption" id="poolCaption">햇살이 좋은 조용한 수영장이다.<br>오늘은 정말 아무 일도 하지 않을 생각이다.</div>
+  </main>
+
+  <div class="pool-paper" id="poolGiftPopup">
+    <div class="mini">FOUND ITEM</div>
+    <h3>작은 선물상자</h3>
+    <p>라운지 체어 근처에 작은 선물상자가 놓여 있다.<br>누군가 떨어뜨린 물건처럼 보인다.<br>크림색 포장지와 짙은 남색 리본, 그리고 모서리에 작은 은색 스티커가 있다.</p>
+    <div class="pool-paper-actions">
+      <button id="poolHandToStaff" type="button">직원에게 맡긴다</button>
+      <button class="secondary" id="poolGiftClose" type="button">그냥 둔다</button>
+    </div>
+  </div>
+
+  <div class="pool-paper" id="poolStaffPopup">
+    <div class="mini">POOL STAFF</div>
+    <h3>분실물로 맡겼다.</h3>
+    <p>직원이 상자를 받아 보관해두겠다고 한다.<br>누가 떨어뜨렸을까.</p>
+    <div class="pool-paper-actions"><button id="poolStaffClose" type="button">확인</button></div>
+  </div>
+
+
+  <div class="pool-paper" id="poolGuestPopup">
+    <div class="mini">POOL AREA</div>
+    <h3>선물상자를 찾는 투숙객</h3>
+    <p>
+      한 투숙객이 직원에게 선물상자가 없어졌다고 이야기하고 있다.<br>
+      함께 온 일행에게 줄 깜짝 선물이라 짐 근처에 숨겨두었다고 한다.<br><br>
+      아까 직원에게 맡긴 상자가 떠오른다.
+    </p>
+    <div class="pool-paper-actions">
+      <button id="poolGuestCheckBox" type="button">맡긴 상자를 확인한다</button>
+    </div>
+  </div>
+
+  <div class="pool-paper" id="poolWrongBoxPopup">
+    <div class="mini">FOUND ITEM CHECK</div>
+    <h3>“비슷하긴 한데…… 이건 제 것이 아니에요.”</h3>
+    <p>
+      투숙객이 설명한 선물과 모양은 비슷하지만 세부 특징이 다르다.<br>
+      투숙객의 선물은 사라졌고, 정체를 알 수 없는 비슷한 상자만 남아 있다.
+    </p>
+    <div class="pool-paper-actions">
+      <button id="poolWrongBoxClose" type="button">확인</button>
+    </div>
+  </div>
+
+  <div class="pool-case-start" id="poolCaseStart">
+    <div class="pool-case-card">
+      <div class="mini">A SMALL TROUBLE AT THE POOL</div>
+      <h2>선물상자가 없어졌다.</h2>
+      <p>투숙객이 잃어버렸다는 상자를 확인했지만,<br>아까 맡긴 상자는 그의 것이 아니었다.</p>
+      <button id="poolCaseBeginBtn" type="button">조사 시작</button>
+    </div>
+  </div>
+
+  
+<div class="pool-route-doc" id="poolRouteDoc">
+  <div class="pool-route-paper">
+    <div class="mini">CLUE · STAFF ROUTE</div>
+    <img src="images/image_41c71301e65c.png" alt="직원의 이동 동선">
+    <p>
+      같은 시간 직원도 비슷한 포장의 호텔 측 선물상자를 들고 이동했다.
+      잠시 투숙객의 짐 근처에 내려놓았다가 다시 가져갔다.
+    </p>
+    <button id="poolRouteDocClose" type="button">닫기</button>
+  </div>
+</div>
+
+<div class="pool-paper" id="poolCluePopup">
+    <div class="mini">CLUE</div>
+    <h3 id="poolClueTitle"></h3>
+    <p id="poolClueText"></p>
+    <div class="pool-paper-actions"><button id="poolClueClose" type="button">닫기</button></div>
+  </div>
+
+  <div class="pool-clue-strip" id="poolClueStrip">
+    <div class="count" id="poolClueCount">CLUES 0 / 3</div>
+    <button id="poolDeduceBtn" type="button" disabled>추리하기</button>
+  </div>
+
+  <div class="pool-deduction" id="poolDeductionPanel">
+<button class="deduction-notebook-btn" id="poolDeductionNotebook" type="button">NOTEBOOK</button>
+    <div class="pool-deduction-card">
+      <div class="mini">DEDUCTION</div>
+      <h2>두 선물상자에는 무슨 일이 있었을까?</h2>
+      <p>지금까지 확인한 내용을 바탕으로 가장 자연스러운 설명을 골라보자.</p>
+      <div class="pool-options">
+        <button type="button" data-pool-answer="wrong1">누군가 투숙객의 선물을 훔치고 다른 상자를 대신 놓았다.</button>
+        <button type="button" data-pool-answer="wrong2">투숙객이 선물을 다른 장소에 두고 기억을 잘못했다.</button>
+        <button type="button" data-pool-answer="correct">직원이 비슷한 두 상자를 착각해 서로 바꿔 가져갔다.</button>
+      </div>
+      <div class="pool-wrong" id="poolWrong">……<br>이게 아닌 것 같다.<br>다시 생각해보자.</div>
+    </div>
+  </div>
+
+  <div class="pool-closed" id="poolClosed">
+    <div class="pool-closed-card">
+      <div class="stamp">CASE CLOSED</div>
+      <h2 id="poolClosedTitle">CASE 0X — 뒤바뀐 선물</h2>
+      <p>
+        직원이 들고 있던 상자에서 투숙객이 설명한 특징이 확인됐다.<br>
+        두 선물상자를 다시 원래대로 돌려놓았다.<br><br>
+        다만 호텔 측에서 옮기던 다른 선물의 받는 사람은 밝혀지지 않았다.
+      </p>
+      <button id="poolClosedGuide" type="button">STAY GUIDE로 돌아가기</button>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- STEP 7C: LOUNGE PRE-CASE -->
+<section id="loungeScreen" class="screen" aria-label="라운지">
+  <main class="lounge-shell">
+    <div class="lounge-nav">
+      <button id="loungeGuideBtn" type="button">← STAY GUIDE</button>
+      <button id="loungeNotebookBtn" type="button">NOTEBOOK</button>
+    </div>
+    <div class="lounge-title">BAKER HOTEL · LOUNGE</div>
+    <button class="lounge-sign-hit" id="loungeSignHit" type="button" aria-label="PRIVATE EVENT 안내판 확인" data-label="PRIVATE EVENT 안내판"></button>
+
+    <div class="lounge-case-badge" id="loungeCaseBadge"></div>
+    <button class="lounge-hotspot signclue" id="loungeSignClueHotspot" type="button" aria-label="PRIVATE EVENT 안내판 단서"></button>
+    <button class="lounge-hotspot staffnote" id="loungeStaffNoteHotspot" type="button" aria-label="설치 직원이 받은 업무 지시"></button>
+    <button class="lounge-hotspot original" id="loungeOriginalHotspot" type="button" aria-label="원본 업무 지시"></button>
+
+    <div class="lounge-caption" id="loungeCaption">휴식을 위해 라운지에 왔다.<br>그런데 입구에 PRIVATE EVENT 안내판이 세워져 있다.</div>
+  </main>
+
+  <div class="lounge-paper" id="loungeSignPopup">
+    <div class="mini">LOUNGE ENTRANCE</div>
+    <h3>PRIVATE EVENT · CLOSED</h3>
+    <p>오늘은 행사가 있어서 라운지를 이용할 수 없는 모양이다.<br>특별히 이상할 것은 없어 보인다.</p>
+    <div class="lounge-paper-actions"><button id="loungeSignClose" type="button">확인</button></div>
+  </div>
+
+  <div class="lounge-sequence" id="loungeGuestSequence">
+    <div class="lounge-sequence-card">
+        <div class="mini">잠시 후</div>
+        <h2>“라운지를 이용하기로 했는데요.”</h2>
+        <p>예약 투숙객이 직원에게 확인을 요청한다.<br><br>
+          직원이 호텔 일정을 확인한다.<br>
+          <strong>무언가 잘못된 모양이다.</strong></p>
+        <button id="loungeSequenceNext" type="button">확인</button>
+      </div>
+  </div>
+
+  <div class="lounge-case-start" id="loungeCaseStart">
+    <div class="lounge-case-card">
+        <div class="mini" id="loungeCaseMini">CASE 0X</div>
+        <h2>잘못된 안내</h2>
+        <p>라운지를 이용할 수 있다고 안내받은 투숙객과<br>
+        PRIVATE EVENT / CLOSED 안내판의 내용이 서로 다르다.<br>
+        직원이 문제의 원인을 확인하고 있다.</p>
+        <button id="loungeCaseBegin" type="button">조사 시작</button>
+      </div>
+  </div>
+
+  <div class="lounge-paper" id="loungeCluePopup">
+    <div class="mini">CLUE</div>
+    <h3 id="loungeClueTitle"></h3>
+    <p id="loungeClueText"></p>
+    <div class="lounge-paper-actions">
+      <button id="loungeClueClose" type="button">닫기</button>
+    </div>
+  </div>
+
+  <div class="lounge-clue-strip" id="loungeClueStrip">
+    <div class="lounge-clue-count" id="loungeClueCount">CLUES 0 / 3</div>
+    <button class="lounge-deduce-btn" id="loungeDeduceBtn" type="button" disabled>추리하기</button>
+  </div>
+
+  
+<div class="lounge-workdoc" id="loungeReceivedDoc">
+  <div class="lounge-workdoc-paper">
+    <div class="lounge-workdoc-head">
+      <div class="hotel">BAKER HOTEL</div>
+      <div class="sub">STAFF WORK ORDER</div>
+    </div>
+    <div class="lounge-workdoc-rows">
+      <div class="lounge-workdoc-row">
+        <div class="lounge-workdoc-label">업무</div>
+        <div>PRIVATE EVENT 안내판 설치</div>
+      </div>
+      <div class="lounge-workdoc-row">
+        <div class="lounge-workdoc-label">설치 시간</div>
+        <div><span class="lounge-redacted" aria-label="가려진 정보"></span></div>
+      </div>
+      <div class="lounge-workdoc-row">
+        <div class="lounge-workdoc-label">설치 장소</div>
+        <div><span class="lounge-redacted" aria-label="가려진 정보"></span></div>
+      </div>
+      <div class="lounge-workdoc-row">
+        <div class="lounge-workdoc-label">담당</div>
+        <div>시설 지원팀</div>
+      </div>
+    </div>
+    <div class="lounge-workdoc-note">전달 과정에서 일부 정보가 가려져 있다.</div>
+    <button id="loungeReceivedDocClose" type="button">닫기</button>
+  </div>
+</div>
+
+<div class="lounge-workdoc" id="loungeOriginalDoc">
+  <div class="lounge-workdoc-paper">
+    <div class="lounge-workdoc-head">
+      <div class="hotel">BAKER HOTEL</div>
+      <div class="sub">STAFF WORK ORDER</div>
+    </div>
+    <div class="lounge-workdoc-rows">
+      <div class="lounge-workdoc-row">
+        <div class="lounge-workdoc-label">업무</div>
+        <div>PRIVATE EVENT 안내판 설치</div>
+      </div>
+      <div class="lounge-workdoc-row">
+        <div class="lounge-workdoc-label">설치 시간</div>
+        <div>17:00</div>
+      </div>
+      <div class="lounge-workdoc-row">
+        <div class="lounge-workdoc-label">설치 장소</div>
+        <div>GARDEN</div>
+      </div>
+      <div class="lounge-workdoc-row">
+        <div class="lounge-workdoc-label">담당</div>
+        <div>시설 지원팀</div>
+      </div>
+    </div>
+    <button id="loungeOriginalDocClose" type="button">닫기</button>
+  </div>
+</div>
+
+<div class="lounge-deduction-panel" id="loungeDeductionPanel">
+<button class="deduction-notebook-btn" id="loungeDeductionNotebook" type="button">NOTEBOOK</button>
+    <div class="lounge-deduction-card">
+      <div class="mini">DEDUCTION</div>
+      <h2>PRIVATE EVENT 안내판은 왜 LOUNGE에 잘못 설치되었을까?</h2>
+      <p>세 단서를 바탕으로 가장 자연스러운 설명을 골라보자.</p>
+      <div class="lounge-options">
+        <button type="button" data-lounge-answer="wrong1">누군가 일부러 라운지를 폐쇄하려고 안내판을 옮겨놓았다.</button>
+        <button type="button" data-lounge-answer="correct">업무 지시가 전달되는 과정에서 설치 장소 정보가 가려졌다.</button>
+        <button type="button" data-lounge-answer="wrong2">호텔 예약 시스템 오류로 행사가 잘못 등록되었다.</button>
+      </div>
+      <div class="lounge-wrong" id="loungeWrong">……<br>이게 아닌 것 같다.<br>다시 생각해보자.</div>
+    </div>
+  </div>
+
+  <div class="lounge-closed" id="loungeClosed">
+    <div class="lounge-closed-card">
+      <div class="stamp">CASE CLOSED</div>
+      <h2 id="loungeClosedTitle">CASE 0X — 잘못된 안내</h2>
+      <p>
+        안내판 자체는 정상적인 행사 안내판이었다.<br>
+        원본 업무 지시에는 설치 장소가 명확히 적혀 있었지만,<br>
+        전달 과정에서 그 부분이 가려져 LOUNGE에 잘못 설치된 것이다.<br><br>
+        다만 이 안내판은 실제로 호텔 어딘가에 필요한 물건이었다.
+      </p>
+      <button id="loungeClosedGuide" type="button">STAY GUIDE로 돌아가기</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- STEP 6: NOTEBOOK -->
+<section id="notebookScreen" class="screen" aria-label="탐정 수첩">
+  <div class="notebook-shell">
+    <div class="notebook-toolbar">
+      <button class="notebook-back" id="notebookBack" type="button">← BACK</button>
+      <div class="notebook-title-card">
+        <strong>NOTEBOOK</strong>
+        <span>CASE FILE · BAKER HOTEL</span>
+      </div>
+      <button class="notebook-menu-btn" id="notebookGuide" type="button">STAY GUIDE</button>
+    </div>
+
+    <div class="notebook-book">
+      <section class="nb-page">
+        <div class="nb-paperclip" aria-hidden="true"></div>
+
+        <div class="nb-tabs" role="tablist">
+          <button class="nb-tab active" type="button" data-nbtab="case">CASE FILE</button>
+          
+          
+          <button class="nb-tab" type="button" data-nbtab="memo">메모</button>
+        </div>
+
+        <div class="nb-case-index-top" id="nbCaseIndexTop">
+          <div class="nb-case-index-label">CASE INDEX</div>
+        </div>
+
+        <div id="notebookCaseContent">
+          <div class="nb-case-head">
+            <div class="nb-case-no" id="nbCaseNo">CASE --</div>
+            <h2 class="nb-case-title" id="nbCaseTitle">아직 기록된 사건이 없다.</h2>
+          </div>
+
+          <div id="nbCaseMain">
+            <section class="nb-section">
+              <h3>확인한 사실</h3>
+              <ul class="nb-facts" id="nbFacts"></ul>
+            </section>
+
+            <section class="nb-section">
+              <h3>발견한 단서</h3>
+              <div class="nb-clue-grid" id="nbClueGrid"></div>
+            </section>
+
+            <div class="nb-note-paper" id="nbMemoPaper">
+              아직 정리할 내용이 없다.
+            </div>
+
+            <div class="nb-deduce-wrap">
+              <div class="nb-deduce-status" id="nbDeduceStatus">단서를 더 확인해야 한다.</div>
+              <button class="nb-deduce" id="nbDeduceBtn" type="button" disabled>추리하기</button>
+            </div>
+          </div>
+
+          <div class="nb-empty" id="nbEmpty" style="display:none">
+            아직 발견한 사건이 없습니다.<br>
+            호텔을 둘러보다 보면 기록할 일이 생길지도 모릅니다.
+          </div>
+        </div>
+      </section>
+
+      <aside class="nb-page">
+        <section class="nb-section nb-side-index">
+          <h3>CASE INDEX</h3>
+          <div class="nb-case-list" id="nbCaseList"></div>
+        </section>
+
+        <section class="nb-section">
+          <h3>SCRAPS</h3>
+          <div class="nb-note-paper" style="transform:rotate(1.2deg)">
+            이번 휴가의 목표:<br>
+            <strong>절대 일하지 않기.</strong>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4: CAFÉ LOCATION -->
+<section id="cafeScreen" class="screen" aria-label="카페 장소 화면">
+  <main class="cafe-location">
+    <div class="cafe-nav-visible">
+      <button id="cafeGuideVisible" type="button">← STAY GUIDE</button>
+      <button id="cafeNotebookVisible" type="button">NOTEBOOK</button>
+    </div>
+    <button class="cafe-ui-hit guide" id="cafeGuideHit" type="button" aria-label="STAY GUIDE로 돌아가기"></button>
+    <button class="cafe-ui-hit notebook" id="cafeNotebookHit" type="button" aria-label="NOTEBOOK"></button>
+    <div class="location-topbar">
+      <button class="location-back" id="cafeBack" type="button">← STAY GUIDE</button>
+      <div class="location-heading">
+        <div class="hotel">BAKER HOTEL</div>
+        <h1>CAFÉ</h1>
+      </div>
+    </div>
+
+    <!-- 다음 STEP에서 실제 조사 기능을 연결할 터치 영역 -->
+    <button class="hotspot display" type="button" aria-label="진열대"></button>
+    <button class="hotspot order" type="button" aria-label="주문표"></button>
+    <button class="hotspot counter" type="button" aria-label="카운터"></button>
+    <button class="hotspot service" type="button" aria-label="룸서비스 준비 공간"></button>
+
+    <div class="case-badge" id="cafeCaseBadge"></div>
+
+    <div class="case-start hidden" id="cafeCaseStart">
+      <div class="mini">A SMALL TROUBLE AT THE CAFÉ</div>
+      <h2>예약 케이크가 사라졌다.</h2>
+      <p>
+        조금 전 진열대에서 보았던 예약 케이크가<br>
+        전달 시간이 되자 감쪽같이 사라졌다.
+      </p>
+      <button type="button" id="startCafeCase">조사 시작</button>
+    </div>
+
+
+    <div class="paper-popup" id="cafePrePopup">
+      <div class="popup-kicker">CAFÉ DISPLAY</div>
+      <h3>예약 케이크</h3>
+      <p>
+        진열대 한쪽에 포장 준비가 끝난 케이크가 놓여 있다.<br>
+        곧 객실로 전달될 예약 주문인 모양이다.
+      </p>
+      <button class="popup-close" id="cafePreClose" type="button">확인</button>
+    </div>
+
+
+    <div class="paper-popup" id="cafeCounterPrePopup">
+      <div class="popup-kicker">CAFÉ COUNTER</div>
+      <h3>카운터</h3>
+      <p>
+        메뉴판과 주문용 태블릿이 놓여 있다.<br>
+        한쪽에는 포장용 상자와 냅킨이 가지런히 정리되어 있다.
+      </p>
+      <button class="popup-close" id="cafeCounterPreClose" type="button">확인</button>
+    </div>
+
+    
+    <div class="cafe-order-sheet" id="cafeOrderSheetPopup">
+      <div class="sheet-head">
+        <div class="mini">CAFÉ · RESERVATION / SERVICE LOG</div>
+        <h3>예약 · 주문 내역</h3>
+      </div>
+
+      <div class="cafe-order-lines">
+        <div class="cafe-order-row">
+          <div class="cafe-order-time">12:40</div>
+          <div><span class="cafe-order-room">103호</span> · 딸기 조각 케이크 × 1</div>
+        </div>
+        <div class="cafe-order-row">
+          <div class="cafe-order-time">12:55</div>
+          <div>
+            <span class="cafe-order-room">401호</span> · 조식 세트 × 3
+            <span class="cafe-order-sub">└ 체리 주스 × 1</span>
+            <span class="cafe-order-sub">└ 홍차 × 1</span>
+            <span class="cafe-order-sub">└ 뱅쇼 × 1</span>
+          </div>
+        </div>
+        <div class="cafe-order-row">
+          <div class="cafe-order-time">13:10</div>
+          <div><span class="cafe-order-room">315호</span> · 홀케이크 × 1</div>
+        </div>
+      </div>
+
+      <button id="cafeOrderSheetConfirm" type="button">확인</button>
+    </div>
+
+    <div class="paper-popup" id="cafeIncidentPopup">
+      <div class="popup-kicker">잠시 후</div>
+      <h3>“예약 케이크가 없어요.”</h3>
+      <p>
+        전달 시간이 되어 직원이 케이크를 찾지만,<br>
+        조금 전까지 있던 상자가 보이지 않는다.<br><br>
+        누가 가져간 걸까?
+      </p>
+      <button class="popup-close" id="cafeIncidentClose" type="button">확인</button>
+    </div>
+
+    <div class="paper-popup" id="cafePopup">
+      <div class="popup-kicker" id="popupKicker">CLUE</div>
+      <h3 id="popupTitle"></h3>
+      <p id="popupText"></p>
+      <button class="popup-close" id="popupClose" type="button">닫기</button>
+    </div>
+
+    <div class="clue-strip" id="clueStrip" style="display:none">
+      <div class="clue-count" id="clueCount">CLUES 0 / 4</div>
+      <button class="deduce-btn" id="deduceBtn" type="button" disabled>추리하기</button>
+    </div>
+
+    <div class="deduction-panel" id="deductionPanel">
+<button class="deduction-notebook-btn" id="cafeDeductionNotebook" type="button">NOTEBOOK</button>
+      <div class="deduction-card">
+        <div class="mini">DEDUCTION</div>
+        <h2 id="deductionTitle">케이크는 어디로 간 걸까?</h2>
+        <p>지금까지 확인한 내용을 바탕으로 가장 자연스러운 설명을 골라보자.</p>
+        <div class="deduction-options">
+        <button type="button" data-answer="correct">룸서비스 준비 과정에서 다른 주문과 함께 이동했다.</button>
+        <button type="button" data-answer="wrong1">누군가 몰래 케이크를 가져갔다.</button>
+        <button type="button" data-answer="wrong2">직원이 예약 주문을 잘못 기록했다.</button>
+      </div>
+        <div class="wrong-note" id="wrongNote">……<br>이게 아닌 것 같다.<br>다시 생각해보자.</div>
+      </div>
+    </div>
+
+    <div class="case-closed" id="caseClosed">
+      <div class="closed-card">
+        <div class="stamp">CASE CLOSED</div>
+        <h2 id="closedCaseTitle">CASE 01</h2>
+        <p>예약 케이크는 도난당한 것이 아니었다.<br>룸서비스 동선에서 다른 주문과 함께 이동한 것이다.</p>
+        <button type="button" id="closedBackGuide">STAY GUIDE로 돌아가기</button>
+      </div>
+    </div>
+
+    <div class="location-caption">
+      <strong>COFFEE &amp; DESSERT</strong>
+      커피 향과 달콤한 냄새가 가득한 호텔 카페다. 일단 디저트부터 구경해볼까.
+    </div>
+    <div class="cafe-hint">화면 속 물건을 직접 눌러 조사합니다.</div>
+  </main>
+
+
+  <div id="cafeMobileNote" style="width:min(100%,1180px);margin:0 auto;padding:10px 14px;background:#f4ecd9;color:#4a4032;border-top:1px solid #bda978;font-size:11px;line-height:1.55;text-align:center;">
+    화면 속 표시된 물건을 눌러 조사하세요.
+  </div>
+  <div class="guide-toast" id="cafeNotebookToast" role="status" aria-live="polite">NOTEBOOK은 다음 단계에서 제작합니다.</div>
+</section>
+
+
+<!-- STEP 8A: GARDEN LOCATION — NORMAL -->
+<section id="gardenScreen" class="screen" aria-label="정원">
+  <div class="garden-shell">
+    <div class="garden-nav">
+      <button id="gardenGuideBtn" type="button">← STAY GUIDE</button>
+    </div>
+
+    <div class="garden-title">
+      <small>BAKER HOTEL</small>
+      <strong>GARDEN</strong>
+    </div>
+
+    <div class="case04-garden-badge" id="case04GardenBadge">CASE 04 — 사라진 고양이</div>
+
+    <button class="garden-clue paw" id="gardenPawClue" type="button" aria-label="작은 발자국 조사"></button>
+    <button class="garden-clue fur" id="gardenFurClue" type="button" aria-label="고양이 털 조사"></button>
+    <button class="garden-clue pot" id="gardenPotClue" type="button" aria-label="밀린 화분 조사"></button>
+
+    <div class="garden-caption">
+      <strong>GARDEN WALK</strong>
+      햇살이 비치는 조용한 호텔 정원이다.<br>
+      오늘은 정말 아무 일 없이 산책만 할 수 있으면 좋겠다.
+    </div>
+  </div>
+
+
+  <div class="garden-case-paper" id="gardenCluePopup">
+    <div class="mini">CASE 04 · CLUE</div>
+    <h3 id="gardenClueTitle"></h3>
+    <p id="gardenClueText"></p>
+    <button id="gardenClueClose" type="button">확인</button>
+  </div>
+  
+  <div class="garden-case-strip" id="gardenCaseStrip">
+    <div class="count" id="gardenClueCount">CLUES 0 / 3</div>
+    <button id="gardenFollowPathBtn" type="button" disabled>흔적 따라가기</button>
+  </div>
+  
+  <div class="garden-path-ready" id="gardenPathReady">
+    <div class="garden-path-card">
+      <div class="mini">CASE 04</div>
+      <h2>흔적은 아치 너머로 이어진다.</h2>
+      <p>
+        발자국과 털, 밀린 화분의 방향이 모두 같다.<br>
+        고양이는 정원 안쪽, 꽃 아치 너머로 들어간 것 같다.
+      </p>
+      <button id="gardenPathReadyClose" type="button">아치 너머를 확인한다</button>
+    </div>
+  </div>
+</section>
+
+
+
+
+<div class="event-reveal" id="case04GardenIntro"><div class="event-reveal-card"><div class="mini">GARDEN</div><h2>뭔가 어수선한 것 같다.</h2><p>평소와 조금 다른 분위기다.<br>무슨 일인지 살펴보자.</p><button id="case04GardenIntroNext" type="button">확인</button></div></div>
+
+<!-- STEP 8B: EVENT SPACE -->
+<section id="eventSpaceScreen" class="screen" aria-label="이벤트 공간">
+  <div class="event-space-shell">
+    <div class="event-space-nav">
+      <button id="eventSpaceBackBtn" type="button">← GARDEN</button>
+    </div>
+
+    <div class="event-space-title">
+      <small>BAKER HOTEL</small>
+      <strong>GARDEN</strong>
+    </div>
+
+    <button class="event-cat-hit" id="eventCatHit" type="button" aria-label="고양이 확인"></button>
+  </div>
+
+  <div class="event-paper" id="eventCatPopup">
+    <div class="mini">CASE 04</div>
+    <h3>찾았다.</h3>
+    <p>
+      정원 안쪽에 고양이가 얌전히 앉아 있다.<br>
+      다친 곳도 없어 보인다.
+    </p>
+    <button id="eventCatConfirm" type="button">확인</button>
+  </div>
+
+  <div class="event-reveal" id="eventReveal">
+    <div class="event-reveal-card">
+      <div class="mini">EVENT SPACE</div>
+      <h2 id="eventRevealTitle"></h2>
+      <p id="eventRevealText"></p>
+      <div class="staff-line" id="eventRevealStaff" style="display:none"></div>
+      <button id="eventRevealNext" type="button">확인</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="gratitudeScreen" class="screen" aria-label="감사 이벤트">
+  <div class="gratitude-shell">
+    <button class="gratitude-reveal-hit" id="gratitudeRevealHit" type="button" aria-label="주변 살펴보기"></button>
+    <div class="gratitude-card" id="gratitudeCard">
+      <div class="mini" id="gratitudeMini">SURPRISE</div>
+      <h3 id="gratitudeTitle"></h3><div class="effect" id="gratitudeEffect"></div>
+      <p id="gratitudeText"></p><div class="memo-reveal" id="gratitudeMemo" style="display:none"></div>
+      <button id="gratitudeNext" type="button">확인</button>
+    </div>
+  </div>
+  <div class="thankyou-card" id="thankyouCard"><div class="thankyou-inner">
+    <div class="thank">THANK YOU</div><div class="kind">Thank you for your kind help.</div><div class="hotel">BAKER HOTEL</div>
+    <button id="thankyouNext" type="button">확인</button>
+  </div></div>
+</section>
+
+<section id="case04ClosedScreen" class="screen" aria-label="CASE 04 종료">
+  <div class="case04-final-card"><div class="stamp">CASE CLOSED</div><h2>CASE 04 — 사라진 고양이</h2>
+    <p>고양이는 무사히 발견됐다.<br>그리고 호텔에서 이어졌던 몇 가지 의문도 함께 해결됐다.</p>
+    <div class="final-memos">
+      <div class="final-memo"><div class="from">예약자가 없는 예약 케이크 — ?</div><div class="to">감사 이벤트용 케이크 ✓</div></div>
+      <div class="final-memo"><div class="from">받는 사람이 밝혀지지 않은 호텔 측 선물 — ?</div><div class="to">감사 선물 ✓</div></div>
+      <div class="final-memo"><div class="from">GARDEN에 설치될 예정이었던 PRIVATE EVENT 안내판 — ?</div><div class="to">GARDEN 감사 이벤트 ✓</div></div>
+    </div><button id="case04FinalNext" type="button">확인</button>
+  </div>
+</section>
+
+<section id="endingScreen" class="screen" aria-label="엔딩">
+  <div class="ending-card"><div class="goal-label">오늘의 목표</div><div class="goal">절대 일하지 않기</div><span class="fail">실패</span>
+    <div class="ending-line">그래도……<br>이런 휴가도 나쁘지는 않았던 것 같다.</div>
+    <div class="game-title">《완벽한 휴가를 위하여》</div><div class="the-end">THE END</div>
+    <button id="endingNewGame" type="button">NEW GAME</button>
+  </div>
+</section>
+
+
+<!-- ROOM : simple guest-room view -->
+<section id="roomScreen" class="screen" aria-label="객실">
+  <div class="room-scene">
+    <button class="room-back" id="roomGuideBtn" type="button">← STAY GUIDE</button>
+  </div>
+</section>
+
+<!-- STEP 3: STAY GUIDE -->
+<section id="stayGuideScreen" class="screen" aria-label="스테이 가이드">
+  <div class="guide-shell">
+    <main class="guide-paper">
+      <header class="guide-top">
+        <div class="guide-hotel">BAKER HOTEL</div>
+        <h1 class="guide-title">STAY GUIDE</h1>
+        <div class="guide-subtitle">A LITTLE GUIDE FOR A PERFECT HOLIDAY</div>
+      </header>
+
+      <section class="guide-goal" aria-label="오늘의 목표">
+        <span class="small">TODAY'S GOAL</span>
+        <strong>절대 일하지 않기.</strong>
+      </section>
+
+      <section class="case04-badge" id="case04Badge" aria-live="polite">
+        <span class="small">FINAL CASE</span>
+        <strong>CASE 04 — 사라진 고양이</strong>
+        <span>호텔 고양이가 보이지 않는다. GARDEN 쪽에서 마지막으로 목격됐다.</span>
+      </section>
+
+      <nav class="guide-grid" aria-label="호텔 장소">
+        <button class="guide-place" type="button" data-place="ROOM">
+          <span class="guide-photo room" aria-hidden="true"></span>
+          <span class="guide-place-copy">
+            <span class="guide-place-name">ROOM</span>
+            <span class="guide-place-desc">Guest Room 221-B</span>
+            <span class="guide-hand">낮잠!! (필수)</span>
+          </span>
+          <span class="guide-arrow" aria-hidden="true">›</span>
+        </button>
+<button class="guide-place" type="button" data-place="CAFÉ">
+          <span class="guide-photo cafe" aria-hidden="true"></span>
+          <span class="guide-place-copy">
+            <span class="guide-place-name">CAFÉ</span>
+            <span class="guide-place-desc">Coffee &amp; Dessert</span>
+            <span class="guide-hand">여기서 커피♡</span>
+          </span>
+          <span class="guide-arrow" aria-hidden="true">›</span>
+        </button>
+<button class="guide-place" type="button" data-place="GARDEN">
+          <span class="guide-photo garden" aria-hidden="true"></span>
+          <span class="guide-place-copy">
+            <span class="guide-place-name">GARDEN</span>
+            <span class="guide-place-desc">Garden Walk</span>
+            <span class="guide-hand">저녁에 산책</span>
+          </span>
+          <span class="guide-arrow" aria-hidden="true">›</span>
+        </button>
+<button class="guide-place" type="button" data-place="POOL">
+          <span class="guide-photo pool" aria-hidden="true"></span>
+          <span class="guide-place-copy">
+            <span class="guide-place-name">POOL</span>
+            <span class="guide-place-desc">Pool &amp; Terrace</span>
+            <span class="guide-hand">수영장 꼭 가기</span>
+          </span>
+          <span class="guide-arrow" aria-hidden="true">›</span>
+        </button>
+<button class="guide-place" type="button" data-place="LOUNGE">
+          <span class="guide-photo lounge" aria-hidden="true"></span>
+          <span class="guide-place-copy">
+            <span class="guide-place-name">LOUNGE</span>
+            <span class="guide-place-desc">Lobby &amp; Lounge</span>
+            <span class="guide-hand">여기서 잠깐 쉬기</span>
+          </span>
+          <span class="guide-arrow" aria-hidden="true">›</span>
+        </button>
+      </nav>
+
+      <footer class="guide-footer">
+        <button class="guide-back" id="guideBack" type="button">← CHECK-IN</button>
+        <span>BAKER HOTEL</span>
+      </footer>
+    </main>
+  </div>
+  <div class="guide-toast" id="guideToast" role="status" aria-live="polite"></div>
+</section>
+
+
+<div class="case04-notice" id="case04Notice">
+  <div class="case04-card">
+    <div class="mini">FINAL CASE</div>
+    <h2>호텔 고양이가 사라졌다.</h2>
+    <p>
+      세 사건을 모두 해결하고 잠시 쉬려던 순간,<br>
+      직원들이 호텔 고양이를 찾고 있다는 이야기가 들린다.<br><br>
+      마지막으로 본 곳은 <strong>GARDEN</strong> 근처라고 한다.
+    </p>
+    <button id="case04StartBtn" type="button">고양이를 찾아보자</button>
+  </div>
+</div>
+
+
+
+<div class="nb-order-viewer" id="nbCafeOrderViewer">
+  <div class="nb-order-paper">
+    <div class="sheet-head"><div class="mini">CAFÉ · RESERVATION / SERVICE LOG</div><h3>예약 · 주문 내역</h3></div>
+    <div class="cafe-order-lines">
+      <div class="cafe-order-row"><div class="cafe-order-time">12:40</div><div><span class="cafe-order-room">103호</span> · 딸기 조각 케이크 × 1</div></div>
+      <div class="cafe-order-row"><div class="cafe-order-time">12:55</div><div><span class="cafe-order-room">401호</span> · 조식 세트 × 3<span class="cafe-order-sub">└ 체리 주스 × 1</span><span class="cafe-order-sub">└ 홍차 × 1</span><span class="cafe-order-sub">└ 뱅쇼 × 1</span></div></div>
+      <div class="cafe-order-row"><div class="cafe-order-time">13:10</div><div><span class="cafe-order-room">315호</span> · 홀케이크 × 1</div></div>
+    </div>
+    <button id="nbCafeOrderClose" type="button">닫기</button>
+  </div>
+</div>
+
+<div id="surpriseBlackout" style="position:fixed;inset:0;z-index:200;background:#000;display:none;align-items:center;justify-content:center;padding:22px">
+  <div id="surpriseCrashCard" style="display:none;width:min(100%,420px);padding:24px 18px;text-align:center;background:#f6eedc;border:1px solid #aa8b55;color:#3b3027">
+    <div style="font-size:28px;color:#6e4b3b;letter-spacing:.08em">우당탕탕</div>
+    <div style="margin-top:12px;line-height:1.7">“아직 준비가—”</div>
+    <button id="surpriseCrashNext" type="button" style="width:100%;margin-top:16px;padding:11px;border:1px solid #8d7340;background:#173f34;color:#f5ecd8">확인</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const screens = {
+    title: document.getElementById('titleScreen'),
+    prologue: document.getElementById('prologueScreen'),
+    checkin: document.getElementById('checkinScreen'),
+    guide: document.getElementById('stayGuideScreen'),
+    cafe: document.getElementById('cafeScreen'),
+    notebook: document.getElementById('notebookScreen'),
+    pool: document.getElementById('poolScreen'),
+    lounge: document.getElementById('loungeScreen'),
+    garden: document.getElementById('gardenScreen'),
+    room: document.getElementById('roomScreen'),
+    eventspace: document.getElementById('eventSpaceScreen'),
+    gratitude: document.getElementById('gratitudeScreen'),
+    case04closed: document.getElementById('case04ClosedScreen'),
+    ending: document.getElementById('endingScreen')
+  };
+  const show = (name) => {
+    Object.values(screens).forEach(s => s.classList.remove('active'));
+    screens[name].classList.add('active');
+    window.scrollTo(0,0);
+  };
+
+  const guestKey = 'baker_guest_name';
+  const stageKey = 'baker_progress_stage';
+
+  const continueBtn = document.getElementById('continueBtn');
+  const savedName = localStorage.getItem(guestKey);
+  const savedStage = localStorage.getItem(stageKey);
+
+  if (savedName || savedStage) {
+    continueBtn.disabled = false;
+  }
+
+  document.getElementById('newGameBtn').addEventListener('click', () => {
+    // 이 게임의 저장 데이터만 완전히 초기화
+    const bakerKeys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith('baker_')) bakerKeys.push(key);
+    }
+    bakerKeys.forEach(key => localStorage.removeItem(key));
+
+    // 화면 상태도 새 게임 기준으로 초기화
+    input.value = '';
+    message.textContent = '';
+    if (openGuideBtn) openGuideBtn.style.display = 'none';
+
+    localStorage.setItem(stageKey, 'prologue');
+    continueBtn.disabled = true;
+    if (case04Notice) case04Notice.classList.remove('show');
+    if (case04Badge) case04Badge.classList.remove('show');
+
+    // 프롤로그 첫 장부터 시작
+    show('prologue');
+    setSlide(0);
+  });
+
+  continueBtn.addEventListener('click', () => {
+    if (savedStage === 'guide') {
+      refreshCase04State();
+      show('guide');
+    }
+    else if (savedStage === 'checkin' || savedName) show('checkin');
+    else {
+      show('prologue');
+      setSlide(0);
+    }
+  });
+
+  const slides = [...document.querySelectorAll('.prologue-slide')];
+  const dots = [...document.querySelectorAll('.dot')];
+  let currentSlide = 0;
+
+  function setSlide(index){
+    currentSlide = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((s,i)=>s.classList.toggle('active',i===currentSlide));
+    dots.forEach((d,i)=>d.classList.toggle('active',i===currentSlide));
+  }
+
+  function nextSlide(){
+    if (currentSlide < slides.length - 1) {
+      setSlide(currentSlide + 1);
+    } else {
+      localStorage.setItem(stageKey,'checkin');
+      show('checkin');
+    }
+  }
+
+  document.querySelectorAll('.prologue-next-zone').forEach(btn => {
+    btn.addEventListener('click', nextSlide);
+  });
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => setSlide(Number(dot.dataset.go)));
+  });
+  document.getElementById('skipPrologue').addEventListener('click', () => {
+    localStorage.setItem(stageKey,'checkin');
+    show('checkin');
+  });
+
+  const form = document.getElementById('checkinForm');
+  const input = document.getElementById('guestName');
+  const message = document.getElementById('message');
+  const openGuideBtn = document.getElementById('openGuideBtn');
+  if (savedName) {
+    input.value = savedName;
+    openGuideBtn.style.display = 'block';
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = input.value.trim();
+    if (!name) {
+      message.textContent = '성함을 적어주세요.';
+      input.focus();
+      return;
+    }
+    localStorage.setItem(guestKey, name);
+    localStorage.setItem(stageKey, 'checkin');
+    message.textContent = `${name} 님, 체크인이 완료되었습니다.`;
+    openGuideBtn.style.display = 'block';
+  });
+
+  openGuideBtn.addEventListener('click', () => {
+    localStorage.setItem(stageKey, 'guide');
+    refreshCase04State();
+    show('guide');
+  });
+
+  document.getElementById('roomGuideBtn').addEventListener('click', () => {
+    refreshCase04State();
+    show('guide');
+  });
+
+  document.getElementById('guideBack').addEventListener('click', () => {
+    localStorage.setItem(stageKey, 'checkin');
+    show('checkin');
+  });
+
+  const toast = document.getElementById('guideToast');
+  let toastTimer;
+  document.querySelectorAll('.guide-place').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.place === 'CAFÉ') {
+        show('cafe');
+        return;
+      }
+      if (btn.dataset.place === 'POOL') {
+        refreshPoolPreCase();
+        show('pool');
+        return;
+      }
+      if (btn.dataset.place === 'LOUNGE') {
+        refreshLoungePreCase();
+        refreshLoungeCaseUI();
+        show('lounge');
+        return;
+      }
+      if (btn.dataset.place === 'ROOM') {
+        show('room');
+        return;
+      }
+      if (btn.dataset.place === 'GARDEN') {
+        const solved123 = allMainCasesSolved();
+        const visitedBefore = localStorage.getItem(gardenVisitedKey) === 'true';
+        const started04 = localStorage.getItem(case04StartedKey) === 'true';
+
+        if (!visitedBefore) {
+          localStorage.setItem(gardenVisitedKey,'true');
+          if (solved123 && !started04) localStorage.setItem(case04GardenPendingKey,'true');
+        }
+
+        refreshCase04State();
+        show('garden');
+        refreshCase04GardenUI();
+
+        if (solved123 && visitedBefore && !started04) {
+          document.getElementById('case04GardenIntro').classList.add('show');
+        }
+        return;
+      }
+      clearTimeout(toastTimer);
+      toast.textContent = `${btn.dataset.place} 장소 화면은 아직 제작하지 않았습니다.`;
+      toast.classList.add('show');
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+    });
+  });
+
+  document.getElementById('cafeBack').addEventListener('click', () => {
+    show('guide');
+  });
+
+  document.getElementById('gardenGuideBtn').addEventListener('click', () => {
+    gardenCluePopup.classList.remove('show');
+    gardenPathReady.classList.remove('show');
+    show('guide');
+  });
+
+  let notebookReturnScreen = 'cafe';
+  let notebookReturnDeduction = null;
+
+  function openStayGuideFromCafe(){
+    show('guide');
+  }
+
+  function openNotebookFromCafe(){
+    notebookReturnScreen = 'cafe';
+    renderNotebook();
+    show('notebook');
+  }
+
+  const cafeGuideVisible = document.getElementById('cafeGuideVisible');
+  const cafeNotebookVisible = document.getElementById('cafeNotebookVisible');
+  if (cafeGuideVisible) cafeGuideVisible.addEventListener('click', openStayGuideFromCafe);
+  if (cafeNotebookVisible) cafeNotebookVisible.addEventListener('click', openNotebookFromCafe);
+
+  // ---------- STEP 5: CAFÉ CASE ----------
+  const caseOrderKey = 'baker_case_order';
+  const cafeCluesKey = 'baker_cafe_clues';
+  const cafeSolvedKey = 'baker_cafe_solved';
+  const cafePreSeenKey = 'baker_cafe_pre_seen';
+  const cafeCaseStartedKey = 'baker_cafe_case_started';
+
+  const caseStart = document.getElementById('cafeCaseStart');
+  const caseBadge = document.getElementById('cafeCaseBadge');
+  const clueStrip = document.getElementById('clueStrip');
+  const clueCount = document.getElementById('clueCount');
+  const deduceBtn = document.getElementById('deduceBtn');
+  const popup = document.getElementById('cafePopup');
+  const popupTitle = document.getElementById('popupTitle');
+  const popupText = document.getElementById('popupText');
+  const deductionPanel = document.getElementById('deductionPanel');
+  const wrongNote = document.getElementById('wrongNote');
+  const caseClosed = document.getElementById('caseClosed');
+  const closedCaseTitle = document.getElementById('closedCaseTitle');
+
+  const clueData = {
+    display: {
+      title: '비어 있는 진열대',
+      text: '예약 케이크가 놓여 있던 자리만 비어 있다. 접시와 받침은 그대로다.'
+    },
+    order: {
+      title: '예약 주문표',
+      text: '케이크는 객실 전달 예정으로 표시되어 있다. 전달 시간 직전에 룸서비스 주문이 연달아 들어왔다.'
+    },
+    counter: {
+      title: '직원의 이야기',
+      text: '직원은 케이크를 포장한 뒤 잠시 카운터 뒤 준비 공간에 두었다고 한다. 누가 가져가는 모습은 보지 못했다.'
+    },
+    service: {
+      title: '룸서비스 준비 공간',
+      text: '같은 시간대의 룸서비스 트레이가 여러 개 놓여 있다. 케이크 상자와 크기가 비슷한 포장 상자가 하나 섞여 있다.'
+    }
+  };
+
+  function getCaseOrder(){
+    try { return JSON.parse(localStorage.getItem(caseOrderKey) || '[]'); }
+    catch(e){ return []; }
+  }
+  function saveCaseOrder(arr){
+    localStorage.setItem(caseOrderKey, JSON.stringify(arr));
+  }
+  function ensureCafeCaseNumber(){
+    const order = getCaseOrder();
+    let idx = order.indexOf('cafe');
+    if (idx === -1){
+      order.push('cafe');
+      saveCaseOrder(order);
+      idx = order.length - 1;
+    }
+    return idx + 1;
+  }
+  function cafeCaseLabel(){
+    const order = getCaseOrder();
+    let idx = order.indexOf('cafe');
+    if (idx === -1) return 'CASE --';
+    return 'CASE ' + String(idx + 1).padStart(2,'0');
+  }
+  function getCafeClues(){
+    try { return JSON.parse(localStorage.getItem(cafeCluesKey) || '[]'); }
+    catch(e){ return []; }
+  }
+  function saveCafeClues(arr){
+    localStorage.setItem(cafeCluesKey, JSON.stringify(arr));
+  }
+  function refreshCafeCaseUI(){
+    const clues = getCafeClues();
+    const solved = localStorage.getItem(cafeSolvedKey) === 'true';
+    const started = localStorage.getItem(cafeCaseStartedKey) === 'true';
+
+    const displayHotspot = document.querySelector('#cafeScreen .hotspot.display');
+    const orderHotspot = document.querySelector('#cafeScreen .hotspot.order');
+    const counterHotspot = document.querySelector('#cafeScreen .hotspot.counter');
+    const serviceHotspot = document.querySelector('#cafeScreen .hotspot.service');
+
+    if (!started && !solved){
+      caseBadge.classList.remove('show');
+      clueStrip.style.display = 'none';
+      deduceBtn.disabled = true;
+      deduceBtn.classList.remove('ready');
+
+      // 사건 전: 진열대 + 카운터만 탐색 가능
+      displayHotspot.classList.remove('is-hidden');
+      counterHotspot.classList.remove('is-hidden');
+      orderHotspot.classList.add('is-hidden');
+      serviceHotspot.classList.add('is-hidden');
+      return;
+    }
+
+    const label = cafeCaseLabel();
+    caseBadge.textContent = label + ' — 사라진 예약 케이크';
+    caseBadge.classList.add('show');
+    clueStrip.style.display = 'flex';
+    clueCount.textContent = `CLUES ${clues.length} / 4`;
+
+    // 사건 후: 진열대 / 주문표 / 카운터는 바로 조사 가능
+    displayHotspot.classList.remove('is-hidden');
+    orderHotspot.classList.remove('is-hidden');
+    counterHotspot.classList.remove('is-hidden');
+
+    // 룸서비스 준비 공간은 카운터 단서 확인 후 해금
+    serviceHotspot.classList.toggle('is-hidden', !clues.includes('counter'));
+
+    const ready = clues.length >= 4 && !solved;
+    deduceBtn.disabled = !ready;
+    deduceBtn.classList.toggle('ready', ready);
+
+    document.querySelectorAll('#cafeScreen .hotspot').forEach(btn=>{
+      const type = [...btn.classList].find(c=>clueData[c]);
+      btn.classList.toggle('examined', clues.includes(type));
+    });
+
+    if (solved){
+      caseStart.classList.add('hidden');
+      closedCaseTitle.textContent = label + ' — 사라진 예약 케이크';
+    }
+  }
+
+  document.getElementById('startCafeCase').addEventListener('click', () => {
+    ensureCafeCaseNumber();
+    localStorage.setItem(cafeCaseStartedKey, 'true');
+    caseStart.classList.add('hidden');
+    refreshCafeCaseUI();
+  });
+
+  const cafePrePopup = document.getElementById('cafePrePopup');
+  const cafeCounterPrePopup = document.getElementById('cafeCounterPrePopup');
+  const cafeIncidentPopup = document.getElementById('cafeIncidentPopup');
+  const cafeOrderSheetPopup = document.getElementById('cafeOrderSheetPopup');
+
+  document.querySelectorAll('#cafeScreen .hotspot').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const started = localStorage.getItem(cafeCaseStartedKey) === 'true';
+      const solved = localStorage.getItem(cafeSolvedKey) === 'true';
+      const type = [...btn.classList].find(c=>clueData[c]);
+
+      if (!started && !solved){
+        // 사건 전에는 진열대와 카운터만 볼 수 있다.
+        if (type === 'display'){
+          const preSeen = localStorage.getItem(cafePreSeenKey) === 'true';
+          if (!preSeen) {
+            cafePrePopup.classList.add('show');
+          } else {
+            // 두 번째 진열대 확인에서 케이크 실종 발견
+            cafeIncidentPopup.classList.add('show');
+          }
+        } else if (type === 'counter'){
+          cafeCounterPrePopup.classList.add('show');
+        }
+        return;
+      }
+
+      if (!type) return;
+
+      // 룸서비스 준비 공간은 카운터 단서 확인 전에는 조사 불가
+      if (type === 'service' && !getCafeClues().includes('counter')) return;
+
+      // 예약 주문표는 원본 문서를 먼저 보여준 뒤 기존 단서 설명으로 이어진다.
+      // 이 시점에는 아직 단서 획득 처리하지 않는다.
+      if (type === 'order'){
+        cafeOrderSheetPopup.classList.add('show');
+        return;
+      }
+
+      const clues = getCafeClues();
+      if (!clues.includes(type)){
+        clues.push(type);
+        saveCafeClues(clues);
+      }
+
+      popupTitle.textContent = clueData[type].title;
+      popupText.textContent = clueData[type].text;
+      popup.classList.add('show');
+      refreshCafeCaseUI();
+    });
+  });
+
+  document.getElementById('popupClose').addEventListener('click', () => {
+    popup.classList.remove('show');
+  });
+
+  document.getElementById('cafePreClose').addEventListener('click', () => {
+    localStorage.setItem(cafePreSeenKey, 'true');
+    cafePrePopup.classList.remove('show');
+  });
+
+  document.getElementById('cafeCounterPreClose').addEventListener('click', () => {
+    cafeCounterPrePopup.classList.remove('show');
+  });
+
+  document.getElementById('cafeOrderSheetConfirm').addEventListener('click', () => {
+    cafeOrderSheetPopup.classList.remove('show');
+
+    const clues = getCafeClues();
+    if (!clues.includes('order')){
+      clues.push('order');
+      saveCafeClues(clues);
+    }
+
+    popupTitle.textContent = clueData.order.title;
+    popupText.textContent = clueData.order.text;
+    popup.classList.add('show');
+    refreshCafeCaseUI();
+  });
+
+  document.getElementById('cafeIncidentClose').addEventListener('click', () => {
+    cafeIncidentPopup.classList.remove('show');
+    if (localStorage.getItem(cafeCaseStartedKey) !== 'true' &&
+        localStorage.getItem(cafeSolvedKey) !== 'true') {
+      const nextNo = getCaseOrder().includes('cafe')
+        ? getCaseOrder().indexOf('cafe') + 1
+        : getCaseOrder().length + 1;
+      caseStart.querySelector('.mini').textContent =
+        'CASE ' + String(nextNo).padStart(2,'0');
+      caseStart.classList.remove('hidden');
+    }
+  });
+
+  deduceBtn.addEventListener('click', () => {
+    if (deduceBtn.disabled) return;
+    wrongNote.classList.remove('show');
+    deductionPanel.classList.add('show');
+  });
+
+  document.querySelectorAll('.deduction-options button').forEach(btn=>{
+    btn.addEventListener('click', () => {
+      if (btn.dataset.answer === 'correct'){
+        localStorage.setItem(cafeSolvedKey,'true');
+        deductionPanel.classList.remove('show');
+        const label = cafeCaseLabel();
+        closedCaseTitle.textContent = label + ' — 사라진 예약 케이크';
+        caseClosed.classList.add('show');
+        refreshCafeCaseUI();
+      } else {
+        wrongNote.classList.add('show');
+      }
+    });
+  });
+
+  document.getElementById('closedBackGuide').addEventListener('click', () => {
+    caseClosed.classList.remove('show');
+    show('guide');
+    triggerCase04IfReady();
+    refreshCase04State();
+  });
+
+  // Reload state when café is opened again.
+  const cafeGuideButton = document.querySelector('.guide-place[data-place="CAFÉ"]');
+  cafeGuideButton.addEventListener('click', () => {
+    caseStart.classList.add('hidden');
+    refreshCafeCaseUI();
+  });
+
+  refreshCafeCaseUI();
+  // ---------- STEP 6: NOTEBOOK ----------
+  const nbCaseNo = document.getElementById('nbCaseNo');
+  const nbCaseTitle = document.getElementById('nbCaseTitle');
+  const nbFacts = document.getElementById('nbFacts');
+  const nbClueGrid = document.getElementById('nbClueGrid');
+  const nbMemoPaper = document.getElementById('nbMemoPaper');
+  const nbDeduceStatus = document.getElementById('nbDeduceStatus');
+  const nbDeduceBtn = document.getElementById('nbDeduceBtn');
+  const nbEmpty = document.getElementById('nbEmpty');
+  const nbCaseMain = document.getElementById('nbCaseMain');
+  const nbCaseList = document.getElementById('nbCaseList');
+  const nbCaseIndexTop = document.getElementById('nbCaseIndexTop');
+
+  const notebookCafeClues = [
+    ['display','비어 있는 진열대','예약 케이크가 놓여 있던 자리만 비어 있다.'],
+    ['order','예약 주문표','객실 전달 예정이며, 같은 시간대에 룸서비스 주문이 몰렸다.'],
+    ['counter','직원의 이야기','케이크는 포장 후 카운터 뒤 준비 공간에 잠시 놓였다.'],
+    ['service','룸서비스 준비 공간','비슷한 크기의 포장 상자가 다른 트레이와 섞여 있다.']
+  ];
+
+  function notebookCaseNumber(type){
+    const order = getCaseOrder();
+    const idx = order.indexOf(type);
+    return idx === -1 ? null : idx + 1;
+  }
+
+  let notebookSelectedCase = null;
+
+  function renderNotebookCase(type){
+    const order = getCaseOrder();
+    let caseIndex = order.indexOf(type);
+    if (type === 'case04') caseIndex = 3;
+    if (caseIndex === -1) return;
+
+    notebookSelectedCase = type;
+    const label = type === 'case04'
+      ? 'CASE 04'
+      : 'CASE ' + String(caseIndex + 1).padStart(2,'0');
+
+    const cafeClues = getCafeClues();
+    const cafeSolved = localStorage.getItem(cafeSolvedKey) === 'true';
+    const poolClues = getPoolClues();
+    const poolSolved = localStorage.getItem(poolSolvedKey) === 'true';
+    const loungeStarted = localStorage.getItem(loungeCaseStartedKey) === 'true';
+
+    nbEmpty.style.display = 'none';
+    nbCaseMain.style.display = 'block';
+
+    document.querySelectorAll('.nb-case-card').forEach(card=>{
+      card.classList.toggle('active', card.dataset.caseType === type);
+    });
+
+    if (type === 'cafe') {
+      nbCaseNo.textContent = label;
+      nbCaseTitle.textContent = '사라진 예약 케이크';
+
+      const facts = [];
+      if (cafeClues.includes('display')) facts.push('예약 케이크가 놓여 있던 자리가 비어 있었다.');
+      if (cafeClues.includes('order')) facts.push('케이크는 객실 전달 예정으로 기록되어 있었다.');
+      if (cafeClues.includes('counter')) facts.push('포장 후 카운터 뒤 준비 공간에 잠시 놓였다는 증언을 확인했다.');
+      if (cafeClues.includes('service')) facts.push('같은 시간대 룸서비스 트레이가 여러 개 준비되어 있었다.');
+      if (!facts.length) facts.push('아직 확인한 사실이 없다.');
+      nbFacts.innerHTML = facts.map(x=>`<li>${x}</li>`).join('');
+
+      nbClueGrid.innerHTML = '';
+      notebookCafeClues.forEach(([key,title,desc])=>{
+        const found = cafeClues.includes(key);
+        const div = document.createElement('div');
+        div.className = 'nb-clue' + (found ? ' found' : '');
+        div.innerHTML = `<strong>${title}</strong><span>${found ? desc : '아직 확인하지 않은 단서.'}</span>`;
+        if (key === 'order' && found){
+          const btn=document.createElement('button');
+          btn.type='button'; btn.className='nb-doc-open'; btn.textContent='예약 · 주문 내역 다시 보기';
+          btn.addEventListener('click',()=>document.getElementById('nbCafeOrderViewer').classList.add('show'));
+          div.appendChild(btn);
+        }
+        nbClueGrid.appendChild(div);
+      });
+
+      const gratitudeSolved = localStorage.getItem('baker_case04_solved') === 'true';
+      const eventRevealed = localStorage.getItem(case04EventRevealedKey) === 'true';
+
+      if (gratitudeSolved){
+        nbMemoPaper.innerHTML = '<div class="nb-memo-resolved"><span class="old">예약자가 없는 예약 케이크 — ?</span><span class="new">감사 이벤트용 케이크 ✓</span></div>';
+      } else if (eventRevealed){
+        nbMemoPaper.innerHTML = '<div class="nb-memo-resolved"><span class="old">예약자가 없는 예약 케이크 — ?</span><span class="new">이게 왜 여기에? ✓</span></div>';
+      } else if (cafeSolved){
+        nbMemoPaper.innerHTML = '<div class="nb-memo-question">예약자가 없는 예약 케이크 — ?</div>';
+      } else {
+        nbMemoPaper.innerHTML = '<div class="nb-memo-question">케이크는 어디로 간 걸까?</div>';
+      }
+
+      nbDeduceStatus.textContent = cafeSolved ? 'CASE CLOSED' : (cafeClues.length >= 4 ? '충분히 확인한 것 같다.' : '단서를 더 확인해보자.');
+      nbDeduceBtn.disabled = cafeSolved || cafeClues.length < 4;
+      nbDeduceBtn.textContent = cafeSolved ? 'CASE CLOSED' : '추리하기';
+      nbDeduceBtn.dataset.caseType = 'cafe';
+      return;
+    }
+
+    if (type === 'pool') {
+      nbCaseNo.textContent = label;
+      nbCaseTitle.textContent = '뒤바뀐 선물';
+
+      const poolFacts = [];
+      if (poolClues.includes('guest')) poolFacts.push('투숙객이 설명한 선물과 발견된 상자는 세부 특징이 다르다.');
+      if (poolClues.includes('spot')) poolFacts.push('선물이 숨겨져 있던 장소는 직원 이동 동선과 겹친다.');
+      if (poolClues.includes('staffroute')) poolFacts.push('직원도 같은 시간 비슷한 포장의 호텔 측 선물을 옮기고 있었다.');
+      if (!poolFacts.length) poolFacts.push('선물상자를 직원에게 맡긴 뒤, 비슷하지만 다른 상자라는 사실이 드러났다.');
+      nbFacts.innerHTML = poolFacts.map(x=>`<li>${x}</li>`).join('');
+
+      const poolNotebookClues = [
+        ['guest','투숙객의 선물 특징','크림색 포장지, 짙은 남색 리본, 모서리에 작은 은색 스티커.'],
+        ['spot','선물이 놓여 있던 위치','직원이 물품을 옮길 때 지나가는 통로와 겹치는 장소.'],
+        ['staffroute','직원의 이동 동선','호텔 측 선물상자를 잠시 같은 장소에 내려놓았다.']
+      ];
+      nbClueGrid.innerHTML = '';
+      poolNotebookClues.forEach(([key,title,desc])=>{
+        const found = poolClues.includes(key);
+        const div = document.createElement('div');
+        div.className = 'nb-clue' + (found ? ' found' : '');
+        div.innerHTML = `<strong>${title}</strong><span>${found ? desc : '아직 확인하지 않은 단서.'}</span>`;
+
+        if (key === 'staffroute' && found){
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nb-pool-route-open';
+          btn.textContent = '동선 이미지 다시 보기';
+          btn.addEventListener('click', ()=>{
+            document.getElementById('poolRouteDoc').classList.add('show');
+          });
+          div.appendChild(btn);
+        }
+
+        nbClueGrid.appendChild(div);
+      });
+
+      if (poolSolved){
+        nbMemoPaper.innerHTML =
+          '직원이 비슷한 두 상자를 착각해 서로 바꿔 가져갔다.<br><br>' +
+          '<strong>받는 사람이 밝혀지지 않은 호텔 측 선물 — ?</strong>';
+        nbDeduceStatus.textContent = '이 사건의 추리가 완료되었습니다.';
+        nbDeduceBtn.disabled = true;
+        nbDeduceBtn.textContent = 'CASE CLOSED';
+      } else if (poolClues.length >= 3){
+        nbMemoPaper.textContent = '두 상자가 같은 장소에서 잠시 겹쳤다. 이제 정리해보자.';
+        nbDeduceStatus.textContent = '충분히 확인한 것 같다.';
+        nbDeduceBtn.disabled = false;
+        nbDeduceBtn.textContent = '추리하기';
+      } else {
+        nbMemoPaper.textContent = '비슷한 두 선물상자가 어디서 뒤바뀌었는지 확인해야 한다.';
+        nbDeduceStatus.textContent = `단서 ${poolClues.length} / 3`;
+        nbDeduceBtn.disabled = true;
+        nbDeduceBtn.textContent = '추리하기';
+      }
+      nbDeduceBtn.dataset.caseType = 'pool';
+      return;
+    }
+
+    if (type === 'case04') {
+      nbCaseNo.textContent = 'CASE 04';
+      nbCaseTitle.textContent = '사라진 고양이';
+
+      const case04Clues = getCase04GardenClues();
+      const facts = [];
+      if (case04Clues.includes('paw')) facts.push('작은 발자국이 정원 안쪽을 향하고 있다.');
+      if (case04Clues.includes('fur')) facts.push('꽃잎 사이에서 호텔 고양이와 비슷한 털이 발견됐다.');
+      if (case04Clues.includes('pot')) facts.push('화분 하나가 살짝 밀려 있고 흙 위에 작은 흔적이 남아 있다.');
+      if (!facts.length) facts.push('호텔 고양이가 GARDEN 근처에서 마지막으로 목격됐다.');
+      nbFacts.innerHTML = facts.map(x=>`<li>${x}</li>`).join('');
+
+      const items = [
+        ['paw','작은 발자국','돌길 위의 작은 발자국이 아치 쪽으로 이어진다.'],
+        ['fur','꽃잎 사이의 털','낮은 꽃잎 사이에 밝은 털 몇 가닥이 걸려 있다.'],
+        ['pot','살짝 밀린 화분','화분이 비스듬히 밀려 있고 흙 위에 작은 발자국이 남아 있다.']
+      ];
+      nbClueGrid.innerHTML = '';
+      items.forEach(([key,title,desc])=>{
+        const found = case04Clues.includes(key);
+        const div = document.createElement('div');
+        div.className = 'nb-clue' + (found ? ' found' : '');
+        div.innerHTML = `<strong>${title}</strong><span>${found ? desc : '아직 확인하지 않은 흔적.'}</span>`;
+        nbClueGrid.appendChild(div);
+      });
+
+      if (localStorage.getItem('baker_case04_solved') === 'true'){
+        nbMemoPaper.innerHTML = '<strong>예약 케이크 → 감사 이벤트용 케이크 ✓</strong><br><strong>호텔 측 선물 → 감사 선물 ✓</strong><br><strong>PRIVATE EVENT → GARDEN 감사 이벤트 ✓</strong>';
+        nbDeduceStatus.textContent = 'CASE CLOSED';
+      } else if (localStorage.getItem('baker_case04_cat_found') === 'true'){
+        nbMemoPaper.innerHTML = '고양이를 찾았다.<br><strong>그런데 정원 안쪽에 케이크와 선물, 장식이 준비되어 있었다.</strong>';
+        nbDeduceStatus.textContent = '고양이는 무사하다.';
+      } else if (case04Clues.length >= 3){
+        nbMemoPaper.innerHTML = '세 흔적 모두 <strong>정원 안쪽의 꽃 아치</strong> 방향을 가리킨다.';
+        nbDeduceStatus.textContent = '고양이가 간 방향을 찾았다.';
+      } else {
+        nbMemoPaper.textContent = '고양이가 어디로 갔는지 흔적을 더 확인해보자.';
+        nbDeduceStatus.textContent = `흔적 ${case04Clues.length} / 3`;
+      }
+      nbDeduceBtn.disabled = true;
+      nbDeduceBtn.textContent = '추적 중';
+      nbDeduceBtn.dataset.caseType = 'case04';
+      return;
+    }
+
+    if (type === 'lounge') {
+      nbCaseNo.textContent = label;
+      nbCaseTitle.textContent = '잘못된 안내';
+
+      const loungeClues = getLoungeClues();
+      const loungeSolved = localStorage.getItem(loungeSolvedKey) === 'true';
+      const gratitudeSolved = localStorage.getItem('baker_case04_solved') === 'true';
+      const eventRevealed = localStorage.getItem(case04EventRevealedKey) === 'true';
+
+      const facts = [];
+      if (localStorage.getItem(loungeSignSeenKey) === 'true'){
+        facts.push('LOUNGE 입구에 PRIVATE EVENT / CLOSED 안내판이 설치되어 있었다.');
+        facts.push('라운지를 이용할 수 있다고 안내받은 투숙객이 이용을 제지당했다.');
+      }
+      if (loungeClues.includes('sign')) facts.push('안내판 자체에는 특별한 문제가 없다.');
+      if (loungeClues.includes('staffnote')) facts.push('설치 직원이 받은 업무 지시에는 설치 시간과 장소가 보이지 않는다.');
+      if (loungeClues.includes('original')) facts.push('원본 업무 지시에는 설치 시간과 장소가 정상적으로 적혀 있다.');
+      if (!facts.length) facts.push('아직 확인한 사실이 없다.');
+      nbFacts.innerHTML = facts.map(x=>`<li>${x}</li>`).join('');
+
+      const loungeNotebookClues = [
+        ['sign','PRIVATE EVENT 안내판','안내판 자체는 정상적으로 제작된 행사 안내판이다. 문제는 설치 장소인 것 같다.'],
+        ['staffnote','설치 직원이 받은 업무 지시','안내판 설치 지시는 있었지만 설치 시간과 설치 장소 정보가 제대로 보이지 않는다.'],
+        ['original','원본 업무 지시','원본에는 올바른 설치 시간과 설치 장소가 적혀 있다.']
+      ];
+
+      nbClueGrid.innerHTML = '';
+      loungeNotebookClues.forEach(([key,title,desc])=>{
+        const found = loungeClues.includes(key);
+        const div = document.createElement('div');
+        div.className = 'nb-clue' + (found ? ' found' : '');
+        div.innerHTML = `<strong>${title}</strong><span>${found ? desc : '아직 확인하지 않은 단서.'}</span>`;
+
+        if (key === 'staffnote' && found){
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nb-lounge-doc-open';
+          btn.textContent = '전달받은 업무 지시 다시 보기';
+          btn.addEventListener('click',()=>document.getElementById('loungeReceivedDoc').classList.add('show'));
+          div.appendChild(btn);
+        }
+
+        if (key === 'original' && found){
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nb-lounge-doc-open';
+          btn.textContent = '원본 업무 지시 다시 보기';
+          btn.addEventListener('click',()=>document.getElementById('loungeOriginalDoc').classList.add('show'));
+          div.appendChild(btn);
+        }
+
+        nbClueGrid.appendChild(div);
+      });
+
+      if (gratitudeSolved){
+        nbMemoPaper.innerHTML =
+          '<div class="nb-memo-resolved"><span class="old">GARDEN에 설치될 예정이었던 PRIVATE EVENT 안내판 — ?</span>' +
+          '<span class="new">GARDEN 감사 이벤트 ✓</span></div>';
+      } else if (eventRevealed){
+        nbMemoPaper.innerHTML =
+          '<div class="nb-memo-resolved"><span class="old">GARDEN에 설치될 예정이었던 PRIVATE EVENT 안내판 — ?</span>' +
+          '<span class="new">지금 이 공간을 위한 안내였다. ✓</span></div>';
+      } else if (loungeSolved){
+        nbMemoPaper.innerHTML =
+          '<div class="nb-memo-question">GARDEN에 설치될 예정이었던 PRIVATE EVENT 안내판 — ?</div>';
+      } else {
+        nbMemoPaper.innerHTML =
+          '<div class="nb-memo-question">안내판은 왜 LOUNGE에 설치된 걸까?</div>';
+      }
+
+      nbDeduceStatus.textContent = loungeSolved
+        ? 'CASE CLOSED'
+        : (loungeClues.length >= 3 ? '충분히 확인한 것 같다.' : '단서를 더 확인해보자.');
+      nbDeduceBtn.disabled = loungeSolved || loungeClues.length < 3;
+      nbDeduceBtn.textContent = loungeSolved ? 'CASE CLOSED' : '추리하기';
+      nbDeduceBtn.dataset.caseType = 'lounge';
+      return;
+    }
+
+  }
+
+  function renderNotebook(){
+    const order = getCaseOrder();
+    const notebookOrder = [...order];
+    if (localStorage.getItem(case04StartedKey) === 'true' && !notebookOrder.includes('case04')) {
+      notebookOrder.push('case04');
+    }
+
+    nbCaseList.innerHTML = '';
+    nbCaseIndexTop.innerHTML = '<div class="nb-case-index-label">CASE INDEX</div>';
+
+    if (!notebookOrder.length){
+      nbEmpty.style.display = 'block';
+      nbCaseMain.style.display = 'none';
+      nbCaseNo.textContent = 'CASE --';
+      nbCaseTitle.textContent = '아직 기록된 사건이 없다.';
+      nbCaseList.innerHTML = '<div class="nb-case-card"><strong>NO CASES YET</strong><span>아직 발견한 사건이 없습니다.</span></div>';
+      const emptyTop = document.createElement('div');
+      emptyTop.className = 'nb-case-card';
+      emptyTop.style.gridColumn = '1 / -1';
+      emptyTop.innerHTML = '<strong>NO CASES YET</strong><span>아직 발견한 사건이 없습니다.</span>';
+      nbCaseIndexTop.appendChild(emptyTop);
+      return;
+    }
+
+    nbEmpty.style.display = 'none';
+    nbCaseMain.style.display = 'block';
+
+    const cafeSolved = localStorage.getItem(cafeSolvedKey) === 'true';
+    const poolSolved = localStorage.getItem(poolSolvedKey) === 'true';
+
+    notebookOrder.forEach((type, i)=>{
+      const n = String(i+1).padStart(2,'0');
+
+      let title = '';
+      let status = '조사 중';
+      if (type === 'cafe'){
+        title = '사라진 예약 케이크';
+        status = cafeSolved ? 'CASE CLOSED' : '조사 중';
+      } else if (type === 'pool'){
+        title = '뒤바뀐 선물';
+        status = poolSolved ? 'CASE CLOSED' : '조사 중';
+      } else if (type === 'lounge'){
+        title = '잘못된 안내';
+        status = localStorage.getItem(loungeSolvedKey) === 'true' ? 'CASE CLOSED' : '조사 중';
+      } else if (type === 'case04'){
+        title = '사라진 고양이';
+        status = localStorage.getItem('baker_case04_path_found') === 'true' ? '추적 중' : '조사 중';
+      } else {
+        title = '기록 준비 중';
+      }
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'nb-case-card';
+      card.dataset.caseType = type;
+      card.innerHTML = `<strong>CASE ${n}<br>${title}</strong><span>${status}</span>`;
+      card.addEventListener('click',()=>renderNotebookCase(type));
+      nbCaseList.appendChild(card);
+
+      const topCard = document.createElement('button');
+      topCard.type = 'button';
+      topCard.className = 'nb-case-card';
+      topCard.dataset.caseType = type;
+      topCard.innerHTML = `<strong>CASE ${n}<br>${title}</strong><span>${status}</span>`;
+      topCard.addEventListener('click',()=>renderNotebookCase(type));
+      nbCaseIndexTop.appendChild(topCard);
+    });
+
+    let target = notebookSelectedCase;
+    if (!target || !notebookOrder.includes(target)){
+      target = notebookOrder[0];
+    }
+    renderNotebookCase(target);
+  }
+
+  const notebookBackBtn = document.getElementById('notebookBack');
+  const notebookGuideBtn = document.getElementById('notebookGuide');
+
+  if (notebookBackBtn) {
+    notebookBackBtn.addEventListener('click', () => {
+      const targetScreen = notebookReturnScreen || 'cafe';
+      const deductionPanelId = notebookReturnDeduction;
+
+      notebookReturnDeduction = null;
+      renderNotebook();
+      show(targetScreen);
+
+      if (deductionPanelId){
+        const panel = document.getElementById(deductionPanelId);
+        if (panel) panel.classList.add('show');
+      }
+    });
+  }
+
+  if (notebookGuideBtn) {
+    notebookGuideBtn.addEventListener('click', () => {
+      show('guide');
+    });
+  }
+
+  nbDeduceBtn.addEventListener('click', () => {
+    if (nbDeduceBtn.disabled) return;
+
+    const type = nbDeduceBtn.dataset.caseType;
+    if (type === 'cafe'){
+      show('cafe');
+      wrongNote.classList.remove('show');
+      deductionPanel.classList.add('show');
+    } else if (type === 'pool'){
+      show('pool');
+      poolWrong.classList.remove('show');
+      poolDeductionPanel.classList.add('show');
+    } else if (type === 'lounge'){
+      show('lounge');
+      loungeWrong.classList.remove('show');
+      loungeDeductionPanel.classList.add('show');
+    }
+  });
+
+  document.querySelectorAll('.nb-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.nb-tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const type = tab.dataset.nbtab;
+      if (type === 'case' || type === 'clue'){
+        renderNotebook();
+      } else if (type === 'memo'){
+        nbCaseNo.textContent = 'MEMO';
+        nbCaseTitle.textContent = '메모';
+        nbCaseMain.style.display = 'block';
+        nbEmpty.style.display = 'none';
+        nbFacts.innerHTML = '<li>오늘의 목표: 절대 일하지 않기.</li>';
+        nbClueGrid.innerHTML = '';
+        const memoLines = ['휴가 중.<br>사건을 찾으러 다니는 건 절대 아니다.'];
+        if (cafeSolved) memoLines.push('<strong>예약자가 없는 예약 케이크 — ?</strong>');
+        if (poolSolved) memoLines.push('<strong>받는 사람이 밝혀지지 않은 호텔 측 선물 — ?</strong>');
+        if (localStorage.getItem('baker_lounge_solved') === 'true') {
+          memoLines.push('<strong>GARDEN에 설치될 예정이었던 PRIVATE EVENT 안내판 — ?</strong>');
+        }
+        nbMemoPaper.innerHTML = memoLines.join('<br><br>');
+        nbDeduceStatus.textContent = '';
+        nbDeduceBtn.disabled = true;
+        nbDeduceBtn.textContent = '추리하기';
+      }
+    });
+  });
+
+  // ---------- STEP 7A: POOL PRE-CASE ----------
+  const poolGiftHandedKey = 'baker_pool_gift_handed';
+  const poolFollowupSeenKey = 'baker_pool_followup_seen';
+  const poolGiftHotspot = document.getElementById('poolGiftHotspot');
+  const poolFollowupHotspot = document.getElementById('poolFollowupHotspot');
+  const poolGiftPopup = document.getElementById('poolGiftPopup');
+  const poolStaffPopup = document.getElementById('poolStaffPopup');
+  const poolGuestPopup = document.getElementById('poolGuestPopup');
+  const poolWrongBoxPopup = document.getElementById('poolWrongBoxPopup');
+  const poolStatus = document.getElementById('poolStatus');
+  const poolCaption = document.getElementById('poolCaption');
+
+  function refreshPoolPreCase(){
+    const handed = localStorage.getItem(poolGiftHandedKey) === 'true';
+    const followupSeen = localStorage.getItem(poolFollowupSeenKey) === 'true';
+    const caseStarted = localStorage.getItem('baker_pool_case_started') === 'true';
+    const solved = localStorage.getItem('baker_pool_solved') === 'true';
+
+    poolGiftHotspot.classList.toggle('hidden', handed);
+    poolStatus.classList.remove('show');
+
+    // 선물을 맡긴 뒤, 사건이 시작되기 전까지만 새 상황 포인트 표시
+    poolFollowupHotspot.classList.toggle(
+      'show',
+      handed && !followupSeen && !caseStarted && !solved
+    );
+
+    if (!handed){
+      poolCaption.innerHTML = '햇살이 좋은 조용한 수영장이다.<br>오늘은 정말 아무 일도 하지 않을 생각이다.';
+    } else if (!followupSeen && !caseStarted && !solved){
+      poolCaption.innerHTML = '선물상자는 직원에게 맡겼다.<br>이제 다시 수영장을 즐기면 된다.';
+    } else if (!caseStarted && !solved){
+      poolCaption.innerHTML = '투숙객의 선물과 아까 맡긴 상자는 서로 다른 물건이었다.';
+    } else {
+      poolCaption.innerHTML = '선물상자 두 개가 뒤바뀐 이유를 확인해보자.';
+    }
+
+    if (!caseStarted && !solved){
+      const badge = document.getElementById('poolCaseBadge');
+      const strip = document.getElementById('poolClueStrip');
+      if (badge) badge.classList.remove('show');
+      if (strip) strip.classList.remove('show');
+      ['poolGuestHotspot','poolSpotHotspot','poolStaffRouteHotspot'].forEach(id=>{
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('show');
+      });
+    }
+  }
+
+  document.getElementById('poolGuideBtn').addEventListener('click',()=>show('guide'));
+  document.getElementById('poolNotebookBtn').addEventListener('click',()=>{
+    notebookReturnScreen='pool';
+    renderNotebook();
+    show('notebook');
+  });
+  poolGiftHotspot.addEventListener('click',()=>poolGiftPopup.classList.add('show'));
+  document.getElementById('poolGiftClose').addEventListener('click',()=>poolGiftPopup.classList.remove('show'));
+  document.getElementById('poolHandToStaff').addEventListener('click',()=>{
+    localStorage.setItem(poolGiftHandedKey,'true');
+    localStorage.removeItem(poolFollowupSeenKey);
+    poolGiftPopup.classList.remove('show');
+
+    // 아직 CASE는 시작되지 않는다.
+  
+  poolFollowupHotspot.addEventListener('click',()=>{
+    poolGuestPopup.classList.add('show');
+  });
+
+  document.getElementById('poolGuestCheckBox').addEventListener('click',()=>{
+    poolGuestPopup.classList.remove('show');
+    poolWrongBoxPopup.classList.add('show');
+  });
+
+  document.getElementById('poolWrongBoxClose').addEventListener('click',()=>{
+    localStorage.setItem(poolFollowupSeenKey,'true');
+    poolWrongBoxPopup.classList.remove('show');
+
+    if (localStorage.getItem(poolCaseStartedKey) !== 'true' &&
+        localStorage.getItem(poolSolvedKey) !== 'true') {
+      poolCaseStart.classList.add('show');
+    }
+
+    refreshPoolPreCase();
+  });
+  refreshPoolPreCase();
+    refreshPoolCaseUI();
+
+    poolStaffPopup.classList.add('show');
+  });
+  document.getElementById('poolStaffClose').addEventListener('click',()=>{
+    poolStaffPopup.classList.remove('show');
+    refreshPoolPreCase();
+  });
+  refreshPoolPreCase();
+
+  // ---------- STEP 7B: POOL CASE ----------
+  const poolCaseStartedKey = 'baker_pool_case_started';
+  const poolCluesKey = 'baker_pool_clues';
+  const poolSolvedKey = 'baker_pool_solved';
+
+  const poolCaseStart = document.getElementById('poolCaseStart');
+  const poolCaseBadge = document.getElementById('poolCaseBadge');
+  const poolGuestHotspot = document.getElementById('poolGuestHotspot');
+  const poolSpotHotspot = document.getElementById('poolSpotHotspot');
+  const poolStaffRouteHotspot = document.getElementById('poolStaffRouteHotspot');
+  const poolCluePopup = document.getElementById('poolCluePopup');
+  const poolClueTitle = document.getElementById('poolClueTitle');
+  const poolClueText = document.getElementById('poolClueText');
+  const poolClueStrip = document.getElementById('poolClueStrip');
+  const poolClueCount = document.getElementById('poolClueCount');
+  const poolDeduceBtn = document.getElementById('poolDeduceBtn');
+  const poolDeductionPanel = document.getElementById('poolDeductionPanel');
+  const poolWrong = document.getElementById('poolWrong');
+  const poolClosed = document.getElementById('poolClosed');
+  const poolClosedTitle = document.getElementById('poolClosedTitle');
+
+  const poolClueData = {
+    guest: {
+      title:'투숙객의 선물 특징',
+      text:'투숙객은 크림색 포장지와 짙은 녹색 리본, 그리고 모서리에 작은 금색 스티커가 있었다고 설명한다. 아까 맡긴 상자와 겉모습은 비슷하지만 세부가 다르다.'
+    },
+    spot: {
+      title:'선물이 놓여 있던 위치',
+      text:'투숙객은 자신의 짐 근처, 직원들이 물품을 옮길 때 지나가는 통로와 겹치는 곳에 선물을 숨겨두었다.'
+    },
+    staffroute: {
+      title:'직원의 이동 동선',
+      text:'같은 시간 직원도 비슷한 포장의 호텔 측 선물상자를 들고 이동했다. 잠시 투숙객의 짐 근처에 내려놓았다가 다시 가져갔다.'
+    }
+  };
+
+  function getPoolClues(){
+    try{return JSON.parse(localStorage.getItem(poolCluesKey)||'[]')}catch(e){return[]}
+  }
+  function savePoolClues(arr){localStorage.setItem(poolCluesKey,JSON.stringify(arr))}
+  function poolCaseNumber(){
+    const order=getCaseOrder();
+    let idx=order.indexOf('pool');
+    if(idx===-1){
+      order.push('pool'); saveCaseOrder(order); idx=order.length-1;
+    }
+    return idx+1;
+  }
+  function poolCaseLabel(){
+    return 'CASE '+String(poolCaseNumber()).padStart(2,'0');
+  }
+  function refreshPoolCaseUI(){
+    const started = localStorage.getItem(poolCaseStartedKey)==='true';
+    const solved = localStorage.getItem(poolSolvedKey)==='true';
+    const clues = getPoolClues();
+
+    const investigationVisible = started || solved;
+
+    poolGuestHotspot.classList.toggle('investigated', clues.includes('guest'));
+    poolSpotHotspot.classList.toggle('investigated', clues.includes('spot'));
+    poolStaffRouteHotspot.classList.toggle('investigated', clues.includes('staffroute'));
+
+    poolCaseBadge.classList.toggle('show', investigationVisible);
+    [poolGuestHotspot,poolSpotHotspot,poolStaffRouteHotspot].forEach(x=>{
+      x.classList.toggle('show', investigationVisible);
+    });
+    poolClueStrip.classList.toggle('show', investigationVisible);
+
+    if (!investigationVisible){
+      poolDeduceBtn.disabled = true;
+      poolClueCount.textContent = 'CLUES 0 / 3';
+      return;
+    }
+
+    poolCaseBadge.textContent = poolCaseLabel()+' — 뒤바뀐 선물';
+    poolClueCount.textContent = `CLUES ${clues.length} / 3`;
+    poolDeduceBtn.disabled = !(clues.length>=3 && !solved);
+  }
+
+  document.getElementById('poolCaseBeginBtn').addEventListener('click',()=>{
+    localStorage.setItem(poolCaseStartedKey,'true');
+    poolCaseNumber();
+    poolCaseStart.classList.remove('show');
+    refreshPoolPreCase();
+    refreshPoolCaseUI();
+  });
+
+  function inspectPoolClue(key){
+    if (localStorage.getItem(poolCaseStartedKey) !== 'true' &&
+        localStorage.getItem(poolSolvedKey) !== 'true') return;
+
+    const clues=getPoolClues();
+    if(!clues.includes(key)){
+      clues.push(key);
+      savePoolClues(clues);
+    }
+
+    if(key === 'staffroute'){
+      document.getElementById('poolRouteDoc').classList.add('show');
+      refreshPoolCaseUI();
+      return;
+    }
+
+    poolClueTitle.textContent=poolClueData[key].title;
+    poolClueText.textContent=poolClueData[key].text;
+    poolCluePopup.classList.add('show');
+    refreshPoolCaseUI();
+  }
+
+  poolGuestHotspot.addEventListener('click',()=>inspectPoolClue('guest'));
+  poolSpotHotspot.addEventListener('click',()=>inspectPoolClue('spot'));
+  poolStaffRouteHotspot.addEventListener('click',()=>inspectPoolClue('staffroute'));
+  document.getElementById('poolClueClose').addEventListener('click',()=>poolCluePopup.classList.remove('show'));
+
+  poolDeduceBtn.addEventListener('click',()=>{
+    if(poolDeduceBtn.disabled)return;
+    poolWrong.classList.remove('show');
+    poolDeductionPanel.classList.add('show');
+  });
+
+  document.querySelectorAll('[data-pool-answer]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.dataset.poolAnswer==='correct'){
+        localStorage.setItem(poolSolvedKey,'true');
+        poolDeductionPanel.classList.remove('show');
+        poolClosedTitle.textContent=poolCaseLabel()+' — 뒤바뀐 선물';
+        poolClosed.classList.add('show');
+        refreshPoolCaseUI();
+      }else{
+        poolWrong.classList.add('show');
+      }
+    });
+  });
+
+  document.getElementById('poolClosedGuide').addEventListener('click',()=>{
+    poolClosed.classList.remove('show');
+    show('guide');
+    triggerCase04IfReady();
+    refreshCase04State();
+  });
+
+  refreshPoolCaseUI();
+
+  // ---------- STEP 7C: LOUNGE PRE-CASE ----------
+  const loungeSignSeenKey = 'baker_lounge_sign_seen';
+  const loungeCaseStartedKey = 'baker_lounge_case_started';
+  const loungeSignHit = document.getElementById('loungeSignHit');
+  const loungeSignPopup = document.getElementById('loungeSignPopup');
+  const loungeGuestSequence = document.getElementById('loungeGuestSequence');
+  const loungeCaseStart = document.getElementById('loungeCaseStart');
+  const loungeCaption = document.getElementById('loungeCaption');
+
+  function loungeCaseNumber(){
+    const order = getCaseOrder();
+    let idx = order.indexOf('lounge');
+    if(idx === -1){
+      order.push('lounge');
+      saveCaseOrder(order);
+      idx = order.length - 1;
+    }
+    return idx + 1;
+  }
+
+  function refreshLoungePreCase(){
+    const started = localStorage.getItem(loungeCaseStartedKey) === 'true';
+    const seen = localStorage.getItem(loungeSignSeenKey) === 'true';
+
+    loungeSignHit.classList.toggle('hidden', started);
+
+    if (!started){
+      loungeSignHit.dataset.label = seen ? '누군가 항의하고 있다' : 'PRIVATE EVENT 안내판';
+      loungeSignHit.setAttribute(
+        'aria-label',
+        seen ? '누군가 항의하고 있다' : 'PRIVATE EVENT 안내판 확인'
+      );
+    }
+
+    loungeCaption.innerHTML = started
+      ? '안내판이 잘못 설치된 이유를 확인해보자.'
+      : (seen
+          ? '안내판 자체는 특별히 이상해 보이지 않는다.'
+          : '휴식을 위해 라운지에 왔다.<br>그런데 입구에 PRIVATE EVENT 안내판이 세워져 있다.');
+  }
+
+  document.getElementById('loungeGuideBtn').addEventListener('click',()=>show('guide'));
+  document.getElementById('loungeNotebookBtn').addEventListener('click',()=>{
+    notebookReturnScreen='lounge';
+    renderNotebook();
+    show('notebook');
+  });
+
+  loungeSignHit.addEventListener('click',()=>{
+    const seen = localStorage.getItem(loungeSignSeenKey) === 'true';
+    const started = localStorage.getItem(loungeCaseStartedKey) === 'true';
+
+    if (started) return;
+
+    if (!seen) {
+      loungeSignPopup.classList.add('show');
+    } else {
+      loungeGuestSequence.classList.add('show');
+    }
+  });
+
+  document.getElementById('loungeSignClose').addEventListener('click',()=>{
+    localStorage.setItem(loungeSignSeenKey,'true');
+    loungeSignPopup.classList.remove('show');
+    refreshLoungePreCase();
+  });
+
+  document.getElementById('loungeSequenceNext').addEventListener('click',()=>{
+    loungeGuestSequence.classList.remove('show');
+    const n=loungeCaseNumber();
+    document.getElementById('loungeCaseMini').textContent='CASE '+String(n).padStart(2,'0');
+    loungeCaseStart.classList.add('show');
+  });
+
+  document.getElementById('loungeCaseBegin').addEventListener('click',()=>{
+    localStorage.setItem(loungeCaseStartedKey,'true');
+    loungeCaseStart.classList.remove('show');
+    refreshLoungePreCase();
+    refreshLoungeCaseUI();
+  });
+
+  refreshLoungePreCase();
+
+  // ---------- v1.0: LOUNGE INVESTIGATION ----------
+  const loungeCluesKey = 'baker_lounge_clues';
+  const loungeSolvedKey = 'baker_lounge_solved';
+
+  const loungeCaseBadge = document.getElementById('loungeCaseBadge');
+  const loungeSignClueHotspot = document.getElementById('loungeSignClueHotspot');
+  const loungeStaffNoteHotspot = document.getElementById('loungeStaffNoteHotspot');
+  const loungeOriginalHotspot = document.getElementById('loungeOriginalHotspot');
+  const loungeCluePopup = document.getElementById('loungeCluePopup');
+  const loungeClueTitle = document.getElementById('loungeClueTitle');
+  const loungeClueText = document.getElementById('loungeClueText');
+  const loungeClueStrip = document.getElementById('loungeClueStrip');
+  const loungeClueCount = document.getElementById('loungeClueCount');
+  const loungeDeduceBtn = document.getElementById('loungeDeduceBtn');
+  const loungeDeductionPanel = document.getElementById('loungeDeductionPanel');
+  const loungeWrong = document.getElementById('loungeWrong');
+  const loungeClosed = document.getElementById('loungeClosed');
+  const loungeClosedTitle = document.getElementById('loungeClosedTitle');
+
+  const loungeClueData = {
+    sign: {
+      title:'PRIVATE EVENT 안내판',
+      text:'정상적인 행사 안내판이다. 다만 설치 장소가 잘못된 듯 하다.'
+    },
+    staffnote: {
+      title:'설치 직원이 받은 업무 지시',
+      text:'설치 직원이 전달받은 지시서에는 PRIVATE EVENT 안내판 설치라는 내용은 남아 있었지만 설치 시간과 설치 장소가 명확하게 보이지 않았다.'
+    },
+    original: {
+      title:'원본 업무 지시',
+      text:'원본에는 설치 시간과 설치 장소가 명확하게 적혀 있다. 전달 과정에서 문서 일부가 가려지면서 시간과 장소 정보가 누락된 것이다.'
+    }
+  };
+
+  function getLoungeClues(){
+    try{return JSON.parse(localStorage.getItem(loungeCluesKey)||'[]')}
+    catch(e){return[]}
+  }
+  function saveLoungeClues(arr){
+    localStorage.setItem(loungeCluesKey,JSON.stringify(arr));
+  }
+  function loungeCaseLabel(){
+    return 'CASE '+String(loungeCaseNumber()).padStart(2,'0');
+  }
+  function refreshLoungeCaseUI(){
+    const started = localStorage.getItem(loungeCaseStartedKey)==='true';
+    const solved = localStorage.getItem(loungeSolvedKey)==='true';
+    const clues = getLoungeClues();
+    const investigationVisible = started || solved;
+
+    loungeSignClueHotspot.classList.toggle('investigated', clues.includes('sign'));
+    loungeStaffNoteHotspot.classList.toggle('investigated', clues.includes('staffnote'));
+    loungeOriginalHotspot.classList.toggle('investigated', clues.includes('original'));
+
+    if(investigationVisible){
+      loungeCaseBadge.textContent = loungeCaseLabel()+' — 잘못된 안내';
+      loungeCaseBadge.classList.add('show');
+      [loungeSignClueHotspot,loungeStaffNoteHotspot,loungeOriginalHotspot].forEach(x=>x.classList.add('show'));
+      loungeClueStrip.classList.add('show');
+      loungeClueCount.textContent = `CLUES ${clues.length} / 3`;
+      loungeDeduceBtn.disabled = !(clues.length>=3 && !solved);
+
+      // CASE 발생 후에는 기존 사건 전 안내판 클릭 영역을 숨긴다.
+      loungeSignHit.classList.add('hidden');
+    } else {
+      // 사건 전에는 PRIVATE EVENT 안내판 하나만 확인 가능.
+      loungeCaseBadge.classList.remove('show');
+      [loungeSignClueHotspot,loungeStaffNoteHotspot,loungeOriginalHotspot].forEach(x=>x.classList.remove('show'));
+      loungeClueStrip.classList.remove('show');
+      loungeDeduceBtn.disabled = true;
+      loungeClueCount.textContent = 'CLUES 0 / 3';
+      loungeSignHit.classList.remove('hidden');
+    }
+  }
+
+  function inspectLoungeClue(key){
+    if (localStorage.getItem(loungeCaseStartedKey) !== 'true' &&
+        localStorage.getItem(loungeSolvedKey) !== 'true') return;
+
+    const clues = getLoungeClues();
+    if(!clues.includes(key)){
+      clues.push(key);
+      saveLoungeClues(clues);
+    }
+
+    if (key === 'staffnote'){
+      document.getElementById('loungeReceivedDoc').classList.add('show');
+      refreshLoungeCaseUI();
+      renderNotebook();
+      return;
+    }
+
+    if (key === 'original'){
+      document.getElementById('loungeOriginalDoc').classList.add('show');
+      refreshLoungeCaseUI();
+      renderNotebook();
+      return;
+    }
+
+    loungeClueTitle.textContent = loungeClueData[key].title;
+    loungeClueText.textContent = loungeClueData[key].text;
+    loungeCluePopup.classList.add('show');
+    refreshLoungeCaseUI();
+    renderNotebook();
+  }
+
+  loungeSignClueHotspot.addEventListener('click',()=>inspectLoungeClue('sign'));
+  loungeStaffNoteHotspot.addEventListener('click',()=>inspectLoungeClue('staffnote'));
+  loungeOriginalHotspot.addEventListener('click',()=>inspectLoungeClue('original'));
+  document.getElementById('loungeClueClose').addEventListener('click',()=>loungeCluePopup.classList.remove('show'));
+
+  loungeDeduceBtn.addEventListener('click',()=>{
+    if(loungeDeduceBtn.disabled)return;
+    loungeWrong.classList.remove('show');
+    loungeDeductionPanel.classList.add('show');
+  });
+
+  document.querySelectorAll('[data-lounge-answer]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.dataset.loungeAnswer==='correct'){
+        localStorage.setItem(loungeSolvedKey,'true');
+        loungeDeductionPanel.classList.remove('show');
+        loungeClosedTitle.textContent = loungeCaseLabel()+' — 잘못된 안내';
+        loungeClosed.classList.add('show');
+        refreshLoungeCaseUI();
+        renderNotebook();
+      }else{
+        loungeWrong.classList.add('show');
+      }
+    });
+  });
+
+  document.getElementById('loungeClosedGuide').addEventListener('click',()=>{
+    loungeClosed.classList.remove('show');
+    show('guide');
+    triggerCase04IfReady();
+    refreshCase04State();
+  });
+
+  refreshLoungeCaseUI();
+
+  // ---------- v1.1: CASE 04 UNLOCK ----------
+  const case04UnlockedKey = 'baker_case04_unlocked';
+  const case04StartedKey = 'baker_case04_started';
+  const case04NoticeShownKey = 'baker_case04_notice_shown';
+  const gardenVisitedKey = 'baker_garden_visited';
+  const case04GardenPendingKey = 'baker_case04_garden_pending';
+
+  const case04Notice = document.getElementById('case04Notice');
+  const case04Badge = document.getElementById('case04Badge');
+  const gardenGuideButton = document.querySelector('.guide-place[data-place="GARDEN"]');
+  const gardenShell = document.querySelector('.garden-shell');
+
+  function allMainCasesSolved(){
+    return localStorage.getItem(cafeSolvedKey) === 'true' &&
+           localStorage.getItem(poolSolvedKey) === 'true' &&
+           localStorage.getItem(loungeSolvedKey) === 'true';
+  }
+
+  function refreshCase04State(){
+    const unlocked = localStorage.getItem(case04UnlockedKey) === 'true';
+    const started = localStorage.getItem(case04StartedKey) === 'true';
+
+    case04Badge.classList.toggle('show', unlocked && started);
+    gardenGuideButton.classList.toggle('garden-open', unlocked && started);
+
+    const hand = gardenGuideButton.querySelector('.guide-hand');
+    if (hand){
+      hand.textContent = (unlocked && started) ? '고양이를 찾아보기' : '저녁에 산책';
+    }
+
+    if (gardenShell){
+      gardenShell.classList.toggle('case04-active', started);
+    }
+
+    const gardenCaption = document.querySelector('#gardenScreen .garden-caption');
+    if (gardenCaption){
+      gardenCaption.innerHTML = started
+        ? '<strong>GARDEN WALK</strong>해가 기울어 정원이 노을빛으로 물들었다.<br>고양이를 찾아 정원 안쪽을 살펴보자.'
+        : '<strong>GARDEN WALK</strong>햇살이 비치는 조용한 호텔 정원이다.<br>오늘은 정말 아무 일 없이 산책만 할 수 있으면 좋겠다.';
+    }
+  }
+
+  function triggerCase04IfReady(){
+    if (!allMainCasesSolved()) return;
+    if (localStorage.getItem(case04StartedKey) === 'true') return;
+    localStorage.setItem(case04UnlockedKey,'true');
+  }
+
+  document.getElementById('case04StartBtn').addEventListener('click',()=>{
+    localStorage.setItem(case04StartedKey,'true');
+    localStorage.removeItem(case04GardenPendingKey);
+    case04Notice.classList.remove('show');
+    refreshCase04State();
+    refreshCase04GardenUI();
+    renderNotebook();
+  });
+
+  // ---------- v1.3 CASE 04: GARDEN TRACKING ----------
+  const case04GardenCluesKey = 'baker_case04_garden_clues';
+  const case04PathFoundKey = 'baker_case04_path_found';
+
+  const case04GardenBadge = document.getElementById('case04GardenBadge');
+  const gardenPawClue = document.getElementById('gardenPawClue');
+  const gardenFurClue = document.getElementById('gardenFurClue');
+  const gardenPotClue = document.getElementById('gardenPotClue');
+  const gardenCluePopup = document.getElementById('gardenCluePopup');
+  const gardenClueTitle = document.getElementById('gardenClueTitle');
+  const gardenClueText = document.getElementById('gardenClueText');
+  const gardenCaseStrip = document.getElementById('gardenCaseStrip');
+  const gardenClueCount = document.getElementById('gardenClueCount');
+  const gardenFollowPathBtn = document.getElementById('gardenFollowPathBtn');
+  const gardenPathReady = document.getElementById('gardenPathReady');
+
+  const case04GardenClueData = {
+    paw:{
+      title:'작은 발자국',
+      text:'돌길 가장자리에 작은 발자국이 남아 있다. 방향은 정원 안쪽, 꽃 아치 쪽이다.'
+    },
+    fur:{
+      title:'꽃잎 사이의 털',
+      text:'낮은 꽃 사이에 밝은 털 몇 가닥이 걸려 있다. 호텔 고양이의 털과 비슷해 보인다.'
+    },
+    pot:{
+      title:'살짝 밀린 화분',
+      text:'화분 하나가 평소 자리에서 조금 밀려 있다. 흙 위에는 작은 발자국이 하나 남아 있다.'
+    }
+  };
+
+  function getCase04GardenClues(){
+    try{return JSON.parse(localStorage.getItem(case04GardenCluesKey)||'[]')}
+    catch(e){return[]}
+  }
+  function saveCase04GardenClues(arr){
+    localStorage.setItem(case04GardenCluesKey,JSON.stringify(arr));
+  }
+
+  function refreshCase04GardenUI(){
+    const started = localStorage.getItem(case04StartedKey)==='true';
+    const clues = getCase04GardenClues();
+    const visible = started;
+
+    case04GardenBadge.classList.toggle('show', visible);
+    [gardenPawClue,gardenFurClue,gardenPotClue].forEach(el=>el.classList.toggle('show', visible));
+    gardenCaseStrip.classList.toggle('show', visible);
+
+    if (!visible) return;
+
+    gardenClueCount.textContent = `CLUES ${clues.length} / 3`;
+    gardenFollowPathBtn.disabled = clues.length < 3;
+
+    const map = {
+      paw:gardenPawClue,
+      fur:gardenFurClue,
+      pot:gardenPotClue
+    };
+    Object.entries(map).forEach(([key,el])=>{
+      el.classList.toggle('examined', clues.includes(key));
+    });
+  }
+
+  function inspectCase04GardenClue(key){
+    if (localStorage.getItem(case04StartedKey)!=='true') return;
+    const clues = getCase04GardenClues();
+    if (!clues.includes(key)){
+      clues.push(key);
+      saveCase04GardenClues(clues);
+    }
+    gardenClueTitle.textContent = case04GardenClueData[key].title;
+    gardenClueText.textContent = case04GardenClueData[key].text;
+    gardenCluePopup.classList.add('show');
+    refreshCase04GardenUI();
+    renderNotebook();
+  }
+
+  gardenPawClue.addEventListener('click',()=>inspectCase04GardenClue('paw'));
+  gardenFurClue.addEventListener('click',()=>inspectCase04GardenClue('fur'));
+  gardenPotClue.addEventListener('click',()=>inspectCase04GardenClue('pot'));
+
+  document.getElementById('gardenClueClose').addEventListener('click',()=>{
+    gardenCluePopup.classList.remove('show');
+  });
+
+  gardenFollowPathBtn.addEventListener('click',()=>{
+    if (gardenFollowPathBtn.disabled) return;
+    localStorage.setItem(case04PathFoundKey,'true');
+    gardenPathReady.classList.add('show');
+    renderNotebook();
+  });
+
+  document.getElementById('gardenPathReadyClose').addEventListener('click',()=>{
+    gardenPathReady.classList.remove('show');
+    localStorage.setItem('baker_case04_eventspace_entered','true');
+
+    // 아직 고양이를 확인하지 않았다면 EVENT SPACE 진입 시 조사 버튼을 반드시 표시
+    if (localStorage.getItem('baker_case04_cat_found') !== 'true') {
+      localStorage.removeItem('baker_case04_cat_found');
+    }
+
+    show('eventspace');
+    refreshEventSpaceUI();
+  });
+
+  refreshCase04GardenUI();
+
+  // ---------- v1.4.1 CASE 04 GARDEN TRIGGER ----------
+  const case04GardenIntro = document.getElementById('case04GardenIntro');
+  document.getElementById('case04GardenIntroNext').addEventListener('click',()=>{
+    case04GardenIntro.classList.remove('show');
+    localStorage.setItem(case04NoticeShownKey,'true');
+    case04Notice.classList.add('show');
+  });
+
+  // ---------- v1.4 EVENT SPACE ----------
+  const case04CatFoundKey = 'baker_case04_cat_found';
+  const case04EventRevealedKey = 'baker_case04_event_revealed';
+
+  const eventCatHit = document.getElementById('eventCatHit');
+  const eventCatPopup = document.getElementById('eventCatPopup');
+  const eventReveal = document.getElementById('eventReveal');
+
+  function refreshEventSpaceUI(){
+    const catFound = localStorage.getItem(case04CatFoundKey)==='true';
+
+    if (catFound) {
+      eventCatHit.classList.add('hidden');
+      eventCatHit.style.display = 'none';
+    } else {
+      eventCatHit.classList.remove('hidden');
+      eventCatHit.style.display = 'block';
+      eventCatHit.style.pointerEvents = 'auto';
+      eventCatHit.style.visibility = 'visible';
+      eventCatHit.style.opacity = '1';
+    }
+  }
+
+  document.getElementById('eventSpaceBackBtn').addEventListener('click',()=>{
+    eventCatPopup.classList.remove('show');
+    eventReveal.classList.remove('show');
+    show('garden');
+    refreshCase04GardenUI();
+  });
+
+  eventCatHit.addEventListener('click',()=>{
+    eventCatPopup.classList.add('show');
+  });
+
+  let eventRevealStep = 0;
+  const eventRevealTitle = document.getElementById('eventRevealTitle');
+  const eventRevealText = document.getElementById('eventRevealText');
+  const eventRevealStaff = document.getElementById('eventRevealStaff');
+
+  function renderEventRevealStep(){
+    eventRevealStaff.style.display = 'none';
+    eventRevealStaff.textContent = '';
+    if (eventRevealStep === 0){
+      eventRevealTitle.textContent = '주변을 둘러보니…';
+      eventRevealText.innerHTML = '예약 내역에 없던 케이크와<br>수영장에서 봤던 선물상자가 놓여 있다.';
+    } else if (eventRevealStep === 1){
+      eventRevealTitle.textContent = '부스럭.';
+      eventRevealText.innerHTML = '부스럭거리는 소리가 난다.<br>가보자.';
+    } else if (eventRevealStep === 2){
+      eventRevealTitle.textContent = '직원들...?';
+      eventRevealText.innerHTML = '직원들이 있다.<br><br>눈이 마주쳤다.';
+    } else if (eventRevealStep === 3){
+      eventRevealTitle.textContent = '.......';
+      eventRevealText.innerHTML = '..............!';
+    } else {
+      eventRevealTitle.textContent = '';
+      eventRevealText.textContent = '';
+      eventRevealStaff.style.display = 'block';
+      eventRevealStaff.textContent = '“ㅅ... 서프라이즈...?!!”';
+    }
+  }
+
+  document.getElementById('eventCatConfirm').addEventListener('click',()=>{
+    localStorage.setItem(case04CatFoundKey,'true');
+    eventCatPopup.classList.remove('show');
+    eventRevealStep = 0;
+    renderEventRevealStep();
+    eventReveal.classList.add('show');
+    refreshEventSpaceUI();
+    renderNotebook();
+  });
+
+  document.getElementById('eventRevealNext').addEventListener('click',()=>{
+    if (eventRevealStep < 4){ eventRevealStep += 1; renderEventRevealStep(); return; }
+    localStorage.setItem(case04EventRevealedKey,'true');
+    eventReveal.classList.remove('show');
+    const b=document.getElementById('surpriseBlackout'), c=document.getElementById('surpriseCrashCard');
+    b.style.display='flex'; c.style.display='none';
+    setTimeout(()=>{ c.style.display='block'; },550);
+  });
+
+  refreshEventSpaceUI();
+
+  // ---------- v1.5 GRATITUDE EVENT ----------
+  const surpriseBlackout=document.getElementById('surpriseBlackout');
+  const surpriseCrashCard=document.getElementById('surpriseCrashCard');
+  const gratitudeCard=document.getElementById('gratitudeCard');
+  const gratitudeRevealHit=document.getElementById('gratitudeRevealHit');
+  const gratitudeMini=document.getElementById('gratitudeMini');
+  const gratitudeTitle=document.getElementById('gratitudeTitle');
+  const gratitudeEffect=document.getElementById('gratitudeEffect');
+  const gratitudeText=document.getElementById('gratitudeText');
+  const gratitudeMemo=document.getElementById('gratitudeMemo');
+  const thankyouCard=document.getElementById('thankyouCard');
+  let gratitudeStep=0;
+
+  function renderGratitudeStep(){
+    gratitudeEffect.textContent=''; gratitudeMemo.style.display='none'; gratitudeMemo.innerHTML=''; gratitudeMini.textContent='SURPRISE';
+    if(gratitudeStep===0){
+      gratitudeTitle.textContent=''; gratitudeEffect.textContent='펑-';
+      gratitudeText.innerHTML='뒤늦게 작은 폭죽이 터졌다.<br>누군가는 급하게 케이크에 초를 꽂고,<br>누군가는 테이블 아래에 숨겨둔 선물을 꺼냈다.';
+    }else if(gratitudeStep===1){
+      gratitudeMini.textContent='CAFÉ'; gratitudeTitle.textContent='테이블 위에는 익숙한 케이크가 놓여 있다.';
+      gratitudeText.innerHTML='……카페에서 사라졌던 그 예약 케이크다.';
+      gratitudeMemo.style.display='block'; gratitudeMemo.innerHTML='<span class="old">예약자가 없는 예약 케이크 — ?</span><span class="new">이게 왜 여기에? ✓</span>';
+    }else if(gratitudeStep===2){
+      gratitudeMini.textContent='POOL'; gratitudeTitle.textContent='케이크 옆에는 익숙한 선물상자가 놓여 있다.';
+      gratitudeText.innerHTML='수영장에서 직원이 옮기고 있던 바로 그 선물상자다.';
+      gratitudeMemo.style.display='block'; gratitudeMemo.innerHTML='<span class="old">받는 사람이 밝혀지지 않은 호텔 측 선물 — ?</span><span class="new">혹시? ✓</span>';
+    }else if(gratitudeStep===3){
+      gratitudeMini.textContent='LOUNGE'; gratitudeTitle.textContent='정원 입구 한쪽에는 PRIVATE EVENT 안내판이 세워져 있다.';
+      gratitudeText.innerHTML='라운지에 잘못 설치되어 있던 바로 그 안내판.';
+      gratitudeMemo.style.display='block'; gratitudeMemo.innerHTML='<span class="old">GARDEN에 설치될 예정이었던 PRIVATE EVENT 안내판 — ?</span><span class="new">지금 이 공간을 위한 안내였다. ✓</span>';
+    }else if(gratitudeStep===4){
+      gratitudeMini.textContent='BAKER HOTEL'; gratitudeTitle.textContent='';
+      gratitudeText.innerHTML='“그간 탐정님께서 도와주신것이 많아 예약해주신것을 확인하고 감사인사를 드리고 싶어서 몰래 준비하고 있었습니다.”';
+    }else if(gratitudeStep===5){
+      gratitudeMini.textContent='BAKER HOTEL'; gratitudeTitle.textContent='';
+      gratitudeText.innerHTML='“사실 조용히 준비하고 서프라이즈로 하려고 했는데…….”';
+    }else{
+      gratitudeMini.textContent=''; gratitudeTitle.textContent='';
+      gratitudeText.innerHTML='직원들 시선이 슬쩍 서로에게 향한다.<br><br>“……뜻하지 않게 자꾸 꼬여서.”';
+    }
+  }
+
+  document.getElementById('surpriseCrashNext').addEventListener('click',()=>{
+    surpriseCrashCard.style.display='none';
+    surpriseBlackout.style.display='none';
+    gratitudeStep=0;
+    renderGratitudeStep();
+    gratitudeCard.style.display='none';
+    gratitudeRevealHit.classList.add('show');
+    show('gratitude');
+  });
+
+  gratitudeRevealHit.addEventListener('click',()=>{
+    gratitudeRevealHit.classList.remove('show');
+    gratitudeCard.style.display='block';
+  });
+  document.getElementById('gratitudeNext').addEventListener('click',()=>{
+    if(gratitudeStep<6){gratitudeStep+=1; renderGratitudeStep(); return;}
+    thankyouCard.classList.add('show');
+  });
+  document.getElementById('thankyouNext').addEventListener('click',()=>{
+    thankyouCard.classList.remove('show'); localStorage.setItem('baker_case04_solved','true');
+    renderNotebook(); show('case04closed');
+  });
+  document.getElementById('case04FinalNext').addEventListener('click',()=>show('ending'));
+  document.getElementById('endingNewGame').addEventListener('click',()=>{
+    const ks=[]; for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i); if(k&&k.startsWith('baker_'))ks.push(k)}
+    ks.forEach(k=>localStorage.removeItem(k)); input.value=''; message.textContent=''; if(openGuideBtn)openGuideBtn.style.display='none'; continueBtn.disabled=true; show('prologue'); setSlide(0);
+  });
+
+  const nbCafeOrderViewer=document.getElementById('nbCafeOrderViewer');
+  document.getElementById('nbCafeOrderClose').addEventListener('click',()=>nbCafeOrderViewer.classList.remove('show'));
+  nbCafeOrderViewer.addEventListener('click',(e)=>{if(e.target===nbCafeOrderViewer)nbCafeOrderViewer.classList.remove('show')});
+
+  document.getElementById('poolRouteDocClose').addEventListener('click',()=>{
+    document.getElementById('poolRouteDoc').classList.remove('show');
+  });
+
+  document.getElementById('poolRouteDoc').addEventListener('click',(e)=>{
+    if(e.target === document.getElementById('poolRouteDoc')){
+      document.getElementById('poolRouteDoc').classList.remove('show');
+    }
+  });
+
+  document.getElementById('loungeReceivedDocClose').addEventListener('click',()=>{
+    document.getElementById('loungeReceivedDoc').classList.remove('show');
+  });
+  document.getElementById('loungeOriginalDocClose').addEventListener('click',()=>{
+    document.getElementById('loungeOriginalDoc').classList.remove('show');
+  });
+  document.getElementById('loungeReceivedDoc').addEventListener('click',(e)=>{
+    if(e.target === document.getElementById('loungeReceivedDoc')){
+      document.getElementById('loungeReceivedDoc').classList.remove('show');
+    }
+  });
+  document.getElementById('loungeOriginalDoc').addEventListener('click',(e)=>{
+    if(e.target === document.getElementById('loungeOriginalDoc')){
+      document.getElementById('loungeOriginalDoc').classList.remove('show');
+    }
+  });
+
+  // ---------- v1.5.11 DEDUCTION NOTEBOOK ----------
+  function openNotebookFromDeduction(caseType, returnScreen, deductionPanelId){
+    notebookSelectedCase = caseType;
+    notebookReturnScreen = returnScreen;
+    notebookReturnDeduction = deductionPanelId;
+
+    const panel = document.getElementById(deductionPanelId);
+    if (panel) panel.classList.remove('show');
+
+    renderNotebook();
+    show('notebook');
+  }
+
+  const cafeDeductionNotebookBtn = document.getElementById('cafeDeductionNotebook');
+  if (cafeDeductionNotebookBtn){
+    cafeDeductionNotebookBtn.addEventListener('click', ()=>{
+      openNotebookFromDeduction('cafe','cafe','deductionPanel');
+    });
+  }
+
+  const poolDeductionNotebookBtn = document.getElementById('poolDeductionNotebook');
+  if (poolDeductionNotebookBtn){
+    poolDeductionNotebookBtn.addEventListener('click', ()=>{
+      openNotebookFromDeduction('pool','pool','poolDeductionPanel');
+    });
+  }
+
+  const loungeDeductionNotebookBtn = document.getElementById('loungeDeductionNotebook');
+  if (loungeDeductionNotebookBtn){
+    loungeDeductionNotebookBtn.addEventListener('click', ()=>{
+      openNotebookFromDeduction('lounge','lounge','loungeDeductionPanel');
+    });
+  }
+
+  // ---------- v1.5.12 GLOBAL CLUE VIEWERS ----------
+  // These viewers are reused both in their location screen and from NOTEBOOK.
+  // Move them to body so a hidden parent screen cannot suppress them.
+  [
+    document.getElementById('poolRouteDoc'),
+    document.getElementById('loungeReceivedDoc'),
+    document.getElementById('loungeOriginalDoc')
+  ].forEach(viewer=>{
+    if (viewer && viewer.parentElement !== document.body){
+      document.body.appendChild(viewer);
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
